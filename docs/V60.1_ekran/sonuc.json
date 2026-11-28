@@ -1,0 +1,57 @@
+{
+ "tarih": "2026-11-28T23:03:38.080Z",
+ "gecen": 10,
+ "toplam": 10,
+ "kontroller": [
+  {
+   "ad": "A1 sürüm V60.1, index.html aynı; bütün veri blokları V60.0 ile bayt bayt aynı; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok; Altın öğrenciye kapalı; haç/artı biçimli simge yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "U1 Altın sınıf ekranında 4–12. sınıfların her ünitesinde konuya uygun resimli simge var (simgesiz ya da varsayılan simgeye düşen ünite yok)",
+   "ok": true,
+   "a": "{\"siniflar\":{\"4\":[\"ifade\",\"cami\",\"kalp\",\"gul\",\"damla\"],\"5\":[\"allah\",\"seccade\",\"kuran\",\"tomar\",\"kubbe\"],\"6\":[\"tomar\",\"hilal\",\"kalp\",\"gul\",\"kubbe\"],\"7\":[\"kum\",\"kabe\",\"kandil\",\"gul\",\"kure\"],\"8\":[\"pusula\",\"zekat\",\"insan\",\"gul\",\"kuran\"],\"9\":[\"allah\",\"kandil\",\"seccade\",\"kalp\",\"gul\"],\"10\":[\"ampul\",\"allah\",\"kure\",\"yaprak\",\"kandil\"],\"11\":[\"pusula\",\"usturlap\",\"lale\",\"ampul\",\"kure\"],\"12\":[\"usturlap\",\"lale\",\"kandil\",\"ampul\",\"kure\"]},\"varsayilan\":[]}"
+  },
+  {
+   "ad": "U2 Açılan ünite: ana konular numaralı (1, 2, 3…), alt başlıklar “Alt başlık” etiketiyle ve girintili ayrı görünüyor; konu sayısı ve bağlantılar aynı",
+   "ok": true,
+   "a": "{\"ana\":3,\"alt\":1,\"konular\":4,\"veri\":4}"
+  },
+  {
+   "ad": "K1 Konu ekranında “Kendini Dene” ekrandaki ilk sekmeyi (Oyun) açar, Mini Test değil; Pekiştir ve Öğren de kendi ilk sekmesini açar — Elmas ve Altın’da",
+   "ok": true,
+   "a": "{\"elmas\":{\"dene\":{\"acik\":\"Oyun\",\"ilk\":\"Oyun\"},\"pek\":{\"acik\":\"Kodlama\",\"ilk\":\"Kodlama\"},\"ogren\":{\"acik\":\"Anlatım\",\"ilk\":\"Anlatım\"}},\"altin\":{\"dene\":{\"acik\":\"Oyunlar\",\"ilk\":\"Oyunlar\"},\"pek\":{\"acik\":\"Kodlama\",\"ilk\":\"Kodlama\"},\"ogren\":{\"acik\":\"Anlatım\",\"ilk\":\"Anlatım\"}}}"
+  },
+  {
+   "ad": "O1 Öğretmen Modu › Haftalık: “Kazanım listesi” bölümü sayfada yok; “Bu haftaya kazanım ekle” aynı listeyi pencerede açar (satırlar görünür), kazanım eklenir ve pencere güncellenir; süzgeç (Tümü) çalışır",
+   "ok": true,
+   "a": "{\"liste\":false,\"metin\":false,\"pencere\":true,\"satir\":19,\"gorunur\":19,\"eklendi\":true,\"pencereHala\":true,\"buHaftada\":true,\"tumu\":19}"
+  },
+  {
+   "ad": "A2 Altın arama: arama kutusu sonuçlar kayarken pencerenin üstünde görünür kalır, tür düğmeleri hemen altında; yeni aramada liste başa döner; sonuçlar aynı aramadan",
+   "ok": true,
+   "a": "{\"kutuGorunur\":true,\"cipBitisik\":true,\"basaDondu\":true,\"sonuc\":18,\"ayniSonuc\":true}"
+  },
+  {
+   "ad": "P1 Altın ana sayfa: Bağlantılar kartı ekranda değilken animasyonlar durur, sınırlı tur oynar; koridorda boşta stil hesabı belirgin azaldı (2 sn içinde, V60.0 → V60.1)",
+   "ok": true,
+   "a": "{\"V600\":{\"stil2sn\":121,\"yer2sn\":0},\"V601\":{\"stil2sn\":0,\"yer2sn\":0},\"anim\":{\"durum\":\"paused\",\"kartGorunur\":false,\"tur\":\"3\"}}"
+  },
+  {
+   "ad": "P2 Bilgi Atlası: açıldıktan sonraki 2 saniyede stil/yerleşim hesapları azaldı ya da aynı (ekran dışı kartlar ertelenir, aşağıdaki kartlar kaydırmada canlandırılmaz)",
+   "ok": true,
+   "a": "{\"V600\":{\"stil2sn\":38,\"yer2sn\":38},\"V601\":{\"stil2sn\":0,\"yer2sn\":0}}"
+  },
+  {
+   "ad": "M1 360 px telefonda yatay taşma yok (sınıf ekranı açık ünite, Bilgi Atlası, koridor)",
+   "ok": true,
+   "a": "{\"psinif4\":360,\"psinif11\":360,\"atlas57\":360,\"pdunya\":360}"
+  },
+  {
+   "ad": "Z9 Sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}
