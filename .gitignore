@@ -78,3 +78,4 @@ tools/v60_1/.okunur/
 tests/v60_1/.gerileme/
 tools/v61/.okunur/
 tests/v61/.gerileme/
+tools/v61/__pycache__/
