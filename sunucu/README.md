@@ -1,4 +1,4 @@
-# DKAB hesap, bulut kayıt ve hata bildirimi sunucusu (V46.0; bildirimler V48.0)
+# DKAB hesap, bulut kayıt ve hata bildirimi sunucusu (V46.0; bildirimler V48.0; Altın erişimi ve istatistikler V61.0)
 
 Uygulamadaki **Google ile giriş** ve **bulut kayıt** bu sunucu kurulup uygulamaya adresi girilmeden **çalışmaz**. Sunucu adresi girilmemişse uygulama misafir modunda çalışır ve bunu açıkça yazar. Hiçbir ilerleme sunucuya gitmez.
 
@@ -132,6 +132,22 @@ Barındırma hizmetinde bu değerleri **gizli ortam değişkeni (secret)** olara
 | GET | `/api/editor-pin/gecmis` | `X-Editor-Oturum` başlığıyla işlem geçmişi |
 
 Test: `node tests/v51_5/sunucu_test.js` (dosya sağlayıcısı ve yerel sahte SMTP sunucusuyla; gerçek e-posta gönderilmez).
+
+## Altın Mod erişim politikası ve istatistikler (V61.0)
+
+Kod: `sunucu/altin_istatistik.js` (sunucu.js içinden yüklenir). Ek ortam değişkeni gerekmez; editör yetkisi yine `EDITOR_EPOSTALARI`.
+
+| Yöntem | Yol | Açıklama |
+|---|---|---|
+| GET | `/api/altin/politika?k=KOD` | Herkese açık. `{t, genel:'acik'|'kapali', kilit, odulAltin, odulSistemi, kullanici:'ver'|'engel'|null}`; kullanıcıya özel kayıt yalnız o kodun sahibine döner |
+| GET | `/api/altin/politika/tam` | **Yalnız editör.** Kullanıcı listesi dahil bütün politika |
+| PUT | `/api/altin/politika` | **Yalnız editör.** `{genel, kilit, odulAltin, odulSistemi, kullanicilar:{KOD:'ver'|'engel'}}`; zaman damgası (`t`) sunucu saatidir |
+| POST | `/api/olay` | Oturum gerekmez. `{k, sinif, gunler:{'YYYY-AA-GG':{a,o,s,se,sa,b}}}`. `k` = `g:<hesap özeti>` ya da `a:<cihazın rastgele kimliği>`. Yalnız bugün ve son 3 gün kabul edilir; değerler toplanmaz, en büyüğü tutulur (yeniden gönderim çift saymaz). Yanıt: sunucunun kendi saatiyle (Europe/Istanbul) gördüğü giriş günleri `{bugun, gunler}` — uygulama seriyi bunlarla hesaplar |
+| GET | `/api/istatistik?bas=&bit=` | **Yalnız editör.** Toplam/kayıtlı kullanıcı, bugün aktif/yeni, 7 ve 30 gün aktif, günlük aktif (tekil) · yeni · açılış · oturum · süre, ortalama oturum süresi, bölümler, Elmas/Altın süre ve kullanıcı, sınıf dağılımı, tekrar dönme oranı, 7/30 gün karşılaştırması |
+
+Saklanan: anonim kimlik, ilk/son gün, Google hesabı mı (evet/hayır), seçilen sınıf, gün başına sayılar. **Ad, e-posta, IP saklanmaz.**
+Test için `TEST_MODU=1` ile çalıştırılırsa `X-Test-Gun` başlığı sunucu gününü belirler (üretimde bu değişkeni AYARLAMAYIN).
+`/api/veri` artık `dk-odul61` (ödül koleksiyonu) anahtarını da kabul eder: Google hesabına bağlı ödüller başka cihazda geri gelir.
 
 ## Bilinen sınırlar
 

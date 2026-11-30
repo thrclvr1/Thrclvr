@@ -1,4 +1,5 @@
-// DKAB platformu — hesap, bulut kayıt ve hata/geri bildirim sunucusu (V46.0; bildirimler V48.0; editör PIN sıfırlama V51.5)
+// DKAB platformu — hesap, bulut kayıt ve hata/geri bildirim sunucusu (V46.0; bildirimler V48.0; editör PIN sıfırlama V51.5;
+// Altın erişim politikası ve istatistikler V61.0)
 // Bağımlılık yok: Node.js 22.13+ (node:http, node:crypto, node:sqlite).
 // Çalıştırma: GOOGLE_CLIENT_ID=... IZINLI_KOKENLER=https://thrclvr1.github.io node sunucu/sunucu.js
 // Ayrıntı: sunucu/README.md
@@ -18,7 +19,7 @@ const A = {
   enBuyukGovde: 2 * 1024 * 1024
 };
 const ISS = ['accounts.google.com', 'https://accounts.google.com'];
-const VERI_ANAHTAR = ['dk2', 'dk-ilerleme39', 'dk-oyun41', 'dk-calis45'];
+const VERI_ANAHTAR = ['dk2', 'dk-ilerleme39', 'dk-oyun41', 'dk-calis45', 'dk-odul61'];   // V61: ödül koleksiyonu da hesaba bağlı
 
 if (!A.clientId) { console.error('GOOGLE_CLIENT_ID tanımlı değil. sunucu/README.md'); process.exit(1); }
 if (!A.kokenler.length) console.warn('Uyarı: IZINLI_KOKENLER boş; tarayıcıdan gelen hiçbir istek kabul edilmez.');
@@ -93,6 +94,8 @@ function hizSiniri(ip, ad, n, ms) { const k = ad + ':' + ip, s = Date.now(), L =
 /* V51.5: editör PIN'i — e-posta doğrulamalı sıfırlama ve sunucu taraflı doğrulama (sunucu/editor_pin.js) */
 const EPIN = require('./editor_pin.js')(db, {yanit, govdeOku, hizSiniri, ozet});
 function oturumBul(req) { const m = /^Bearer ([A-Za-z0-9_-]{20,})$/.exec(req.headers.authorization || ''); if (!m) return null; const o = Q.otBul.get(ozet(m[1]), Date.now()); if (!o) return null; return {o, u: Q.kulId.get(o.kullanici_id), ham: m[1]}; }
+/* V61: Altın Mod erişim politikası, giriş günleri ve istatistikler (sunucu/altin_istatistik.js) */
+const ALIS = require('./altin_istatistik.js')(db, {yanit, govdeOku, hizSiniri, oturumBul, roller});
 function veriGecerli(v) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
   return Object.keys(v).every((k) => VERI_ANAHTAR.includes(k) && v[k] && typeof v[k] === 'object');
@@ -133,6 +136,7 @@ async function isle(req, res) {
   if (koken && !izinli) return yanit(res, 403, {hata: 'Bu adresten gelen isteklere izin verilmiyor.'});
   if (yol === '/api/yapilandirma' && req.method === 'GET') return yanit(res, 200, {googleClientId: A.clientId, veriAnahtarlari: VERI_ANAHTAR}, cors);
   if (yol.startsWith('/api/editor-pin/')) return EPIN(req, res, yol, ip, cors);
+  if (yol.startsWith('/api/altin/') || yol === '/api/olay' || yol === '/api/istatistik') { const r = await ALIS(req, res, yol, ip, cors); if (r !== null) return r; return yanit(res, 404, {hata: 'Bulunamadı'}, cors); }
   if (yol === '/api/giris' && req.method === 'POST') {
     if (!hizSiniri(ip, 'giris', 20, 60e3)) return yanit(res, 429, {hata: 'Çok fazla deneme. Biraz bekleyin.'}, cors);
     const g = await govdeOku(req); let y;

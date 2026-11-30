@@ -1,0 +1,172 @@
+[
+ {
+  "ad": "A1 sürüm V61.0, index.html aynı; ders/müzik/görsel veri blokları V60.1 ile bayt bayt aynı (tema CSS bloğuna yalnız palet tabloları eklendi, eski tablolar aynen); eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok; Altın kapısı (ACIK:false) yerinde",
+  "ok": true,
+  "a": "{\"degisen\":[],\"paletTablo\":12}"
+ },
+ {
+  "ad": "Y1 İlk girişte Altın Yolculuk başlar: 1 gün kaydedilir, seri 1, ana sayfada kart görünür, “İlk Adım” rozeti ve Obsidyen paleti verilir, kısa kutlama açılır",
+  "ok": true,
+  "a": "{\"gunler\":[\"2026-12-01\"],\"seri\":1,\"sheet\":\"Tebrikler\\nYeni ödül\\nİlk Adım\\nRozet\\n\\nGiriş ödülleri yalnız koleksiyonun içindir; \"}"
+ },
+ {
+  "ad": "Y2 Aynı gün içindeki birden fazla giriş tek gün sayılır (4 açılış → 1 gün, seri 1); açılış sayısı ayrı tutulur",
+  "ok": true,
+  "a": "{\"gunler\":[\"2026-12-01\"],\"acilis\":4}"
+ },
+ {
+  "ad": "Y3 15 günlük seri doğru hesaplanır: 14. günde hak yok; 15. günde hak oluşur ama Altın Mod henüz KAPALI (kart “Yarın gir”)",
+  "ok": true,
+  "a": "{\"s14\":14,\"s15\":15,\"hak\":\"2026-12-15\",\"acik15\":false,\"kart\":\"Altın Yolculuk\\n15 gün tamam! Yarın gir, Altın Mod açılsın.\\n15\\ngün seri\\nToplam 15 gün\\nSonra\"}"
+ },
+ {
+  "ad": "Y4 16. gün girişte Altın Mod açılır (kalıcı hak kaydı), “Altın Mod açıldı” kutlaması çıkar; Altın Mod’a gerçekten geçilir; “Altın Yolcu” rozeti ve “Altın Zihin” unvanı verilir",
+  "ok": true,
+  "a": "{\"kazan\":\"2026-12-16\",\"neden\":\"odul\",\"on\":true,\"view\":\"pdunya\"}"
+ },
+ {
+  "ad": "P1 Renk paletleri doğru günde açılır: 6. günde yalnız Obsidyen, 7. günde İnci, 15. günde Zümrüt yok, 16. günde Zümrüt",
+  "ok": true,
+  "a": "{\"g6\":[\"p61-obsidyen\"],\"g7\":[\"p61-obsidyen\",\"p61-inci\"],\"g16\":[\"p61-obsidyen\",\"p61-inci\",\"p61-zumrut\"]}"
+ },
+ {
+  "ad": "R0 Rozetler ve sandıklar doğru günde: 7 gün seri → “İstikrar”; 5. ve 12. günde ödül sandığı",
+  "ok": true,
+  "a": "{\"r7\":[\"ilk-adim\",\"haftasonu\",\"istikrar\"]}"
+ },
+ {
+  "ad": "Y4b Altın ana sayfada (koridor altı) da Altın Yolculuk kartı var; “Altın Mod senin” yazar",
+  "ok": true,
+  "a": "Altın Yolculuk\nAltın Mod senin · yolculuk sürüyor\n16\ngün seri\nToplam 16 gün\nSonraki ödül: Ödül sandığı · 4 gün\nSandığın hazır\nÖdüllerim · 20"
+ },
+ {
+  "ad": "Y6 Seri bozulduğunda (17–19 kaçırıldı) seri 1’e döner; Altın Mod hakkı, rozetler, paletler ve unvanlar korunur",
+  "ok": true,
+  "a": "{\"seri\":1,\"kazan\":\"2026-12-16\",\"toplam\":17}"
+ },
+ {
+  "ad": "T1 Cihaz saati geri alınırsa (20. günden 18. güne) yeni gün sayılmaz, uyarı gösterilir; kayıtlar silinmez",
+  "ok": true,
+  "a": "{\"toplam\":17,\"uy\":\"Altın Yolculuk\\nAltın Mod senin · yolculuk sürüyor\\n1\\ngün seri\\nCihaz saati geri alınmış görünüyor; bugünkü giriş saat düzelince sayılır.\\nToplam 17 gün\\nSonraki ödül: Ödül sandığı · 3 gün\\nSandığın hazır\\nÖ\"}"
+ },
+ {
+  "ad": "T2 Saat düzelince (21. gün) sayım kaldığı yerden sürer (20 ve 21 art arda: seri 2)",
+  "ok": true,
+  "a": "{\"toplam\":18,\"seri\":2}"
+ },
+ {
+  "ad": "Y5 15 gün tamamlanıp 16. gün girilmezse tamamlanmış seri kaybolmaz: 19. gündeki ilk girişte Altın Mod açılır",
+  "ok": true,
+  "a": "{\"hak\":\"2026-12-15\",\"kazan\":\"2026-12-19\",\"seri19\":1}"
+ },
+ {
+  "ad": "Y7 15 gün dolmadan bir gün kaçırılırsa tamamlanmamış seri sıfırlanır (10 gün + ara + 6 gün → seri 6, hak yok, Altın kapalı)",
+  "ok": true,
+  "a": "{\"seri\":6,\"hak\":\"\",\"toplam\":16}"
+ },
+ {
+  "ad": "P1b 30. günde Gece, 60. günde Bordo, 90. günde Bronz açılır (29/59/89. günde açılmaz)",
+  "ok": true,
+  "a": "{\"29\":[\"p61-inci\",\"p61-obsidyen\",\"p61-zumrut\"],\"30\":[\"p61-gece\",\"p61-inci\",\"p61-obsidyen\",\"p61-zumrut\"],\"59\":[\"p61-gece\",\"p61-inci\",\"p61-obsidyen\",\"p61-zumrut\"],\"60\":[\"p61-bordo\",\"p61-gece\",\"p61-inci\",\"p61-obsidyen\",\"p61-zumrut\"],\"89\":[\"p61-bordo\",\"p61-gece\",\"p61-inci\",\"p61-obsidyen\",\"p61-zumrut\"],\"90\":[\"p61-bordo\",\"p61-bronz\",\"p61-gece\",\"p61-inci\",\"p61-obsidyen\",\"p61-zumrut\"]}"
+ },
+ {
+  "ad": "S1 Sandık yalnız giriş hedefinde gelir, açılınca sandık ödülü kalıcı koleksiyona eklenir; uygulama yeniden açılınca aynı sonuç durur (yeniden çekilemez)",
+  "ok": true,
+  "a": "{\"odul\":[\"cerceve\",\"inci\"],\"kalici\":[\"cerceve\",\"inci\"]}"
+ },
+ {
+  "ad": "S2 Aynı ödül tekrar çıkmaz: bütün sandık ödüllerine sahip olana henüz açılmamış bir giriş ödülü (alternatif) verilir; her şeye sahipse “Koleksiyonun tamam” (boş ödül)",
+  "ok": true,
+  "a": "{\"alternatif\":[\"avatar:dag\",\"isimlik:parsomen\",\"palet:p61-gece\"],\"s12\":[\"isimlik\",\"parsomen\"]}"
+ },
+ {
+  "ad": "R1 Farklı kullanıcıların verileri karışmaz: misafir ilerlemesi Google hesabına taşınır; ikinci hesap sıfırdan başlar (Altın kapalı); birinci hesaba dönünce kendi hakkı ve günleri yerinde; kullanıcı kodları farklı",
+  "ok": true,
+  "a": "{\"misafir\":{\"gun\":18,\"kazan\":\"2026-12-16\"},\"g1\":{\"id\":\"g:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"gun\":18,\"kazan\":\"2026-12-16\",\"misafirKalan\":0},\"g2\":{\"id\":\"g:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"gun\":1,\"kazan\":\"\",\"acik\":false},\"g1b\":{\"gun\":18,\"kazan\":\"2026-12-16\",\"acik\":true},\"kod\":[\"8CHQF6V7\",\"C7JQXDS7\"],\"paket\":\"2026-12-16\"}"
+ },
+ {
+  "ad": "R2 Ödüller hesap verisi paketine girer (sunucu varken Google hesabıyla başka cihaza taşınır; sunucu tarafı tests/v61/sunucu_test.js)",
+  "ok": true,
+  "a": "2026-12-16"
+ },
+ {
+  "ad": "R3 Uygulama kapatılıp açılınca kayıtlar korunur (hesap, günler, Altın hakkı)",
+  "ok": true,
+  "a": "{\"id\":\"g:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"gun\":18,\"acik\":true}"
+ },
+ {
+  "ad": "E1 Editör genel kilidi açınca ödülle hak kazanmış kullanıcı da Altın’a giremez (“ŞU AN KAPALI”); kazanılmış hak SİLİNMEZ; sunucu yokken kararın yalnız bu cihazda geçerli olduğu açıkça yazar",
+  "ok": true,
+  "a": "{\"once\":\"odul\",\"ekran\":true,\"mesaj\":\"Bu cihazda kaydedildi. Sunucu adresi yok: karar yalnız bu cihazda geçerli.\",\"kilit\":{\"neden\":\"kilit\",\"acik\":false,\"kazan\":\"2026-12-16\"},\"yakinda\":\"×\\n\\nALTIN MOD\\n\\nŞU AN KAPALI\\n\\nAltın Mod editör tarafından geçici olarak kapatıldı. Kazandığın hak saklı; açıldığında kaldığın yerden devam edersin.\\n\\nElmas Mod ile öğrenmeye devam et\"}"
+ },
+ {
+  "ad": "E2 Genel kilit kaldırılınca eski hak yeniden kullanılır (neden: ödül)",
+  "ok": true,
+  "a": "{\"ok\":true,\"neden\":\"odul\",\"acik\":true}"
+ },
+ {
+  "ad": "E3 Ödül sistemi editörden kapatılınca hiçbir ödül verilmez (16. gün: Altın yok, palet yok, sandık yok; hak kaydı durur); “ödülle Altın” kapalıyken Altın verilmez ama diğer ödüller sürer",
+  "ok": true,
+  "a": "{\"sistemKapali16\":{\"kazan\":\"\",\"hak\":\"2026-12-20\",\"palet\":0,\"sandik\":0},\"altinKapali16\":{\"kazan\":\"\",\"hak\":\"2026-12-20\",\"palet\":3,\"sandik\":2},\"normal16\":{\"kazan\":\"2026-12-21\",\"hak\":\"2026-12-20\",\"palet\":3,\"sandik\":2}}"
+ },
+ {
+  "ad": "E4 Kullanıcıya özel: engel genel açıklığı da geçersiz kılar; hakkı olmayan kullanıcıya “erişim ver” Altın’ı açar; “herkese açık” herkesi içeri alır",
+  "ok": true,
+  "a": "{\"kod\":\"8CHQF6V7\",\"engel\":[\"engel\",false],\"hakYok\":[\"yok\",false],\"ver\":[\"ozel\",true],\"genel\":[\"genel\",true],\"sunucu\":[\"kilit\",\"sunucu\"],\"son\":[\"odul\",true]}"
+ },
+ {
+  "ad": "E5 Politika kaynakları: en yeni zaman damgalı kaynak geçerli (sunucudan gelen kilit cihazdaki eski kararı geçer)",
+  "ok": true,
+  "a": "[\"kilit\",\"sunucu\"]"
+ },
+ {
+  "ad": "I1 İstatistik ekranı sunucu yokken açıkça “yalnız bu cihaz” der; sayılar bu cihazın gerçek kayıtlarından (örnek/sabit sayı yok); günlük aktif kullanıcı tekil (aynı gün çok açılış = 1), açılışlar ayrı; 4 grafik + tablo görünümü",
+  "ok": true,
+  "a": "{\"gunluk\":[[\"2026-12-01\",1,4],[\"2026-12-02\",1,1],[\"2026-12-03\",1,1],[\"2026-12-04\",1,1]],\"kut\":[[\"Bu cihazda Google hesabı\",\"1\"],[\"Toplam kullanıcı\",\"1\"],[\"Bugün aktif\",\"1\"],[\"Bugün yeni\",\"0\"],[\"Son 7 gün aktif\",\"1\"],[\"Son 30 gün aktif\",\"1\"]]}"
+ },
+ {
+  "ad": "I2 Tarih aralığı: 7 gün, 90 gün ve özel aralık (5 gün) seçilebilir",
+  "ok": true,
+  "a": "[7,90,5]"
+ },
+ {
+  "ad": "P2 Palet uygulanır: Zümrüt seçilince data-tema54a=p61-zumrut, tema tabloları yüklenir, renkler Altın Mihrap’tan farklı ve gündüz/gece ayrı; kilitli Bronz seçilemez; asıl tema seçilince palet bırakılır ve asıl tema (Gece Lacivert) uygulanır",
+  "ok": true,
+  "a": "{\"on\":true,\"mihrap\":\"#130E0A\",\"kilitli\":\"altin\",\"zumrut\":{\"tema\":\"p61-zumrut\",\"bg\":\"#02140a\",\"stil\":true,\"c\":\"#001f10\"},\"zumrutGun\":{\"bg\":\"#dff0e6\",\"c\":\"#d8e8de\"},\"pencere\":{\"koleksiyon\":true,\"kart\":6,\"kilit\":3,\"asil\":5},\"asil\":{\"tema\":\"lacivert\",\"palet\":\"\"}}"
+ },
+ {
+  "ad": "P3 Tema penceresinde asıl Altın temaları (5) aynen durur; ayrıca “Renk koleksiyonu” bölümünde 6 palet, kilitli olanlar işaretli",
+  "ok": true,
+  "a": "{\"koleksiyon\":true,\"kart\":6,\"kilit\":3,\"asil\":5}"
+ },
+ {
+  "ad": "C1 Altın sekme çizgisi aktif sekmenin hemen altında (alt menü, konu alt sekmeleri, bölüm düğmeleri); sekme değişince çizgi yeni sekmeye kayar; alt menünün sabit konumu korunur",
+  "ok": true,
+  "a": "{\"bn\":{\"ic\":true,\"alt\":true,\"op\":\"1\",\"h\":2},\"bnPos\":\"fixed\",\"t1\":{\"ic\":true,\"alt\":true,\"op\":\"1\",\"h\":2},\"t2\":{\"ic\":true,\"alt\":true,\"op\":\"1\",\"h\":2},\"kaydi\":true,\"seg\":true,\"ikon\":true}"
+ },
+ {
+  "ad": "K1 Profilim › Koleksiyonum: Rozetler, Renkler, Profil süsleri, Unvanlar, Sandıklar; kazanılan/kazanılmayan rozetler, koşulu ve kazanılma tarihi; sürpriz başarılar ipucuyla; rozet sergilenir; çerçeve ve unvan profil başlığında görünür; kullanıcı kodu yazar",
+  "ok": true,
+  "a": "{\"var\":true,\"sekme\":[\"Rozetler\",\"Renkler\",\"Profil süsleri\",\"Unvanlar\",\"Sandıklar\"],\"rozet\":{\"kazan\":6,\"kilit\":4,\"tarih\":true,\"gizli\":true},\"vitrin\":1,\"cerceve\":\"altin\",\"ust\":true,\"unvan\":true,\"kod\":true}"
+ },
+ {
+  "ad": "G1 Giriş serisi ve ödüller öğrenme kayıtlarını değiştirmez (soru ilerlemesi, günlük çalışma sayacı, konu ilerlemesi boş kaldı)",
+  "ok": true,
+  "a": "{\"dk2\":{},\"cal\":{},\"ilr\":0}"
+ },
+ {
+  "ad": "M1 360 px’te yatay taşma yok (ana sayfa, Profilim/koleksiyon, editör Altın Mod Yönetimi, İstatistikler)",
+  "ok": true,
+  "a": "[]"
+ },
+ {
+  "ad": "M2 Hakkı olmayan öğrenci Altın’a girmek isteyince “Çok yakında” yerine Altın Yolculuk ilerlemesi görünür",
+  "ok": true,
+  "a": "×\n\nALTIN YOLCULUK\n\nALTIN MOD’A 15 GÜN\n\n15 gün art arda uygulamaya gir; 16. gün Altın Mod senin olsun. Şu anki serin: 1 gün.\n\nElmas Mod ile öğrenmeye devam et"
+ },
+ {
+  "ad": "Z9 Sayfa hatası yok",
+  "ok": true,
+  "a": "[]"
+ }
+]
