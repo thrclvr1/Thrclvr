@@ -17,6 +17,8 @@
 //   POST tamamla   {jeton, pin}    → yeni PIN'i (scrypt) sunucuda saklar, PIN sürümünü artırır, eski editör oturumlarını kapatır
 //   POST giris     {pin}           → sunucu taraflı PIN doğrulama (kademeli kilit) → {oturum, pinSurumu}  [üretim altyapısı]
 //   GET  gecmis    (X-Editor-Oturum) → işlem geçmişi
+//   POST kurulum   {anahtar, pin} → (V62.1) sunucuda PIN YOKKEN bir kez: EDITOR_KURULUM_ANAHTARI ile ilk PIN'i belirler.
+//                  E-posta servisi kurmadan editörün sunucuya PIN'le bağlanabilmesi için. PIN varsa 409.
 'use strict';
 const crypto = require('node:crypto'), net = require('node:net'), tls = require('node:tls'), fs = require('node:fs'), path = require('node:path');
 
@@ -120,7 +122,9 @@ CREATE TABLE IF NOT EXISTS ep_gecmis(id INTEGER PRIMARY KEY AUTOINCREMENT, olay 
   const esit = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
   const pinOzet = (salt, pin) => crypto.scryptSync(String(pin), salt, 32).toString('hex');
 
-  return async function isleEP(req, res, yol, ip, cors) {
+  // V62.1: X-Editor-Oturum başlığı geçerli mi (diğer modüller için)
+  const editorOturumu = (req) => { const h = String(req.headers['x-editor-oturum'] || ''), o = h && Q.oAl.get(ozet(h), Date.now()), p = Q.pAl.get(); return !!(o && p && o.surum === p.surum); };
+  const isle = async function isleEP(req, res, yol, ip, cors) {
     const E = ayar(), alt = yol.slice('/api/editor-pin/'.length);
     if (alt === 'durum' && req.method === 'GET') return yanit(res, 200, {sifirlama: E.hazir, saglayici: E.hazir ? E.saglayici : '', test: E.hazir && E.saglayici === 'dosya', pinSunucuda: !!Q.pAl.get(), kodDakika: Math.round(E.kodSn / 60)}, cors);
     if (req.method !== 'POST' && alt !== 'gecmis') return yanit(res, 405, {hata: 'Yöntem desteklenmiyor.'}, cors);
@@ -169,7 +173,20 @@ CREATE TABLE IF NOT EXISTS ep_gecmis(id INTEGER PRIMARY KEY AUTOINCREMENT, olay 
       return yanit(res, 200, {ok: true, pinSurumu: surum}, cors);
     }
 
-    if (alt === 'giris') { // sunucu taraflı doğrulama (üretim altyapısı)
+    if (alt === 'kurulum') { // V62.1: ilk PIN (yalnız sunucuda PIN yokken, kurulum anahtarıyla)
+      if (!hizSiniri(ip, 'ep-kurulum', 10, 15 * 60e3)) return yanit(res, 429, {kod: 'hiz', hata: 'Çok fazla deneme. Biraz bekleyin.'}, cors);
+      const A = String(env('EDITOR_KURULUM_ANAHTARI', ''));
+      if (A.length < 12) return yanit(res, 503, {kod: 'yapilandirilmadi', hata: 'Sunucuda kurulum anahtarı (EDITOR_KURULUM_ANAHTARI, en az 12 karakter) tanımlı değil.'}, cors);
+      if (Q.pAl.get()) return yanit(res, 409, {kod: 'pin-var', hata: 'Sunucuda editör PIN’i zaten tanımlı. Değiştirmek için e-postayla sıfırlama kullanılır.'}, cors);
+      const g = await govdeOku(req), pin = g.pin, an = typeof g.anahtar === 'string' ? g.anahtar : '';
+      if (!esit(ozet('kur|' + an), ozet('kur|' + A))) { gecmis('kurulum-hatali', '', ip); return yanit(res, 401, {kod: 'anahtar', hata: 'Kurulum anahtarı hatalı.'}, cors); }
+      if (typeof pin !== 'string' || !/^\d{6}$/.test(pin)) return yanit(res, 400, {kod: 'pin', hata: 'PIN tam olarak 6 rakam olmalı.'}, cors);
+      const salt = crypto.randomBytes(16).toString('hex'); Q.pYaz.run(salt, pinOzet(salt, pin), 1, simdi()); Q.oHepsiSil.run(); Q.kYaz.run(0, 0, 0);
+      gecmis('kurulum', 'surum 1', ip);
+      return yanit(res, 200, {ok: true, pinSurumu: 1}, cors);
+    }
+
+    if (alt === 'giris') { // sunucu taraflı doğrulama
       const p = Q.pAl.get(); if (!p) return yanit(res, 404, {kod: 'pin-yok', hata: 'Sunucuda editör PIN\'i tanımlı değil.'}, cors);
       const k = Q.kAl.get() || {hatali: 0, kilit_sayisi: 0, bitis: 0};
       if (k.bitis > Date.now()) return yanit(res, 423, {kod: 'kilitli', kalanSn: Math.ceil((k.bitis - Date.now()) / 1000), hata: 'Çok fazla hatalı deneme. Giriş geçici olarak kilitli.'}, cors);
@@ -192,6 +209,8 @@ CREATE TABLE IF NOT EXISTS ep_gecmis(id INTEGER PRIMARY KEY AUTOINCREMENT, olay 
     }
     return yanit(res, 404, {hata: 'Bulunamadı'}, cors);
   };
+  isle.editorOturumu = editorOturumu;
+  return isle;
 };
 module.exports.ayar = ayar;
 module.exports.smtpGonder = smtpGonder;

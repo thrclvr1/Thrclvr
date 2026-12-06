@@ -1,6 +1,9 @@
-# DKAB sunucusu — Render "Blueprint" kurulumu (https://render.com).
+# DKAB sunucusu — Render "Blueprint" kurulumu (https://render.com). Adım adım rehber: docs/KURULUM_SUNUCU_VE_APK.md (V62.1 bölümü)
 # Render panelinde: New → Blueprint → bu depoyu seç. "sync: false" olan değerleri Render kurulumda sorar;
 # bunlar GİZLİDİR ve yalnız Render'da saklanır (depoya, HTML'e ya da APK'ya yazılmaz).
+# ZORUNLU olan tek gizli değer: EDITOR_KURULUM_ANAHTARI (en az 12 karakterlik, kendi uydurduğunuz bir parola).
+# Diğerleri BOŞ BIRAKILABİLİR: o zaman Google ile giriş/bulut kayıt ve e-postayla PIN sıfırlama kapalı kalır;
+# Altın erişim yönetimi (genel kilit), istatistikler, sunucu saati ve editör PIN oturumu çalışır.
 # Not: SQLite dosyasının kalıcı olması için disk gerekir; Render'da disk yalnız ücretli planlarda vardır (starter).
 services:
   - type: web
@@ -21,15 +24,18 @@ services:
         value: https://thrclvr1.github.io,https://appassets.androidplatform.net
       - key: VERITABANI
         value: /veri/dkab.sqlite
-      # Google Cloud Console → Web uygulaması OAuth istemci kimliği (…apps.googleusercontent.com)
+      # ZORUNLU: editörün sunucuda ilk PIN'ini bir kez belirlemesi için kendi uydurduğunuz parola (en az 12 karakter)
+      - key: EDITOR_KURULUM_ANAHTARI
+        sync: false
+      # İsteğe bağlı: Google Cloud Console → Web uygulaması OAuth istemci kimliği (…apps.googleusercontent.com)
       - key: GOOGLE_CLIENT_ID
         sync: false
-      # Rol verilecek Google hesapları (virgülle)
+      # İsteğe bağlı: rol verilecek Google hesapları (virgülle)
       - key: OGRETMEN_EPOSTALARI
         sync: false
       - key: EDITOR_EPOSTALARI
         sync: false
-      # Editör PIN sıfırlama kodunun gideceği adres ve Gmail ile gönderim
+      # İsteğe bağlı: editör PIN sıfırlama kodunun gideceği adres ve Gmail ile gönderim
       - key: EDITOR_SIFIRLAMA_EPOSTASI
         sync: false
       - key: EPOSTA_SAGLAYICI

@@ -12,7 +12,8 @@
         android:allowBackup="true"
         android:fullBackupContent="@xml/yedek_kurallari_eski"
         android:dataExtractionRules="@xml/yedek_kurallari"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true">
 
         <activity
             android:name=".MainActivity"

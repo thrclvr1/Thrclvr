@@ -149,6 +149,22 @@ Saklanan: anonim kimlik, ilk/son gün, Google hesabı mı (evet/hayır), seçile
 Test için `TEST_MODU=1` ile çalıştırılırsa `X-Test-Gun` başlığı sunucu gününü belirler (üretimde bu değişkeni AYARLAMAYIN).
 `/api/veri` artık `dk-odul61` (ödül koleksiyonu) anahtarını da kabul eder: Google hesabına bağlı ödüller başka cihazda geri gelir.
 
+## V62.1: Google'sız çalışma, editör PIN oturumu, veri silme, sunucu saati
+
+- **`GOOGLE_CLIENT_ID` artık isteğe bağlı.** Yoksa sunucu yine açılır; Google ile giriş/bulut kayıt uç noktaları (`/api/giris|ben|cikis|veri|hesap`) `503 {hata:'google-yok'}` döner. Altın politikası, istatistik, olay, bildirim ve editör PIN uç noktaları çalışır.
+- **`EDITOR_KURULUM_ANAHTARI`** (en az 12 karakter): sunucuda editör PIN'i yokken bir kez PIN belirlemek için.
+
+| Yöntem | Yol | Açıklama |
+|---|---|---|
+| GET | `/api/saglik` | `{ok, zaman, google}` — `zaman` sunucunun saati (ms); uygulama giriş günlerini bununla sayar |
+| POST | `/api/editor-pin/kurulum` | `{anahtar, pin}`. Yalnız PIN yokken ve anahtar doğruysa (zamanlamaya dayanıklı karşılaştırma). 401 yanlış anahtar, 400 PIN biçimi, 409 PIN zaten var, 503 anahtar tanımlı değil |
+| POST | `/api/editor-pin/giris` | `{pin}` → `{oturum}`; editör uç noktaları `X-Editor-Oturum: <oturum>` başlığıyla da yetkilenir (Google oturumu gerekmez) |
+| POST | `/api/olay/sil` | `{k}` — o anonim kimliğin bütün kullanım kayıtlarını siler (kullanıcının kendi isteği) |
+| DELETE | `/api/hesap` | Google oturumuyla: hesabı, bulut verisini ve oturumları siler; bildirimler kimliksizleştirilir |
+
+Saklama: kullanım kayıtları 730 günden eskiyse açılışta ve 24 saatte bir silinir. CORS: `DELETE` ve `Date` başlığı açık.
+Test: `node tests/v62_1/sunucu_test.js`.
+
 ## Bilinen sınırlar
 
 - **Android sarmalayıcısı (WebView):** Google, gömülü WebView içinde OAuth girişine izin vermez (`disallowed_useragent`). V51.6'dan beri APK'da giriş Android'in kendi oturum açma penceresiyle (Credential Manager) yapılır. Bunun için Google Cloud'da paket `tr.dkab.platform` ve imza SHA-1'iyle bir **Android** OAuth istemcisi gerekir. Adımlar: `docs/KURULUM_SUNUCU_VE_APK.md`.

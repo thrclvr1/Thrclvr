@@ -1,5 +1,5 @@
 // DKAB platformu — hesap, bulut kayıt ve hata/geri bildirim sunucusu (V46.0; bildirimler V48.0; editör PIN sıfırlama V51.5;
-// Altın erişim politikası ve istatistikler V61.0)
+// Altın erişim politikası ve istatistikler V61.0; Google'sız çalışma, editör PIN oturumu, hesap silme, sunucu saati V62.1)
 // Bağımlılık yok: Node.js 22.13+ (node:http, node:crypto, node:sqlite).
 // Çalıştırma: GOOGLE_CLIENT_ID=... IZINLI_KOKENLER=https://thrclvr1.github.io node sunucu/sunucu.js
 // Ayrıntı: sunucu/README.md
@@ -21,7 +21,7 @@ const A = {
 const ISS = ['accounts.google.com', 'https://accounts.google.com'];
 const VERI_ANAHTAR = ['dk2', 'dk-ilerleme39', 'dk-oyun41', 'dk-calis45', 'dk-odul61'];   // V61: ödül koleksiyonu da hesaba bağlı
 
-if (!A.clientId) { console.error('GOOGLE_CLIENT_ID tanımlı değil. sunucu/README.md'); process.exit(1); }
+if (!A.clientId) console.warn('Uyarı: GOOGLE_CLIENT_ID tanımlı değil; Google ile giriş ve bulut kayıt kapalı. Altın erişim politikası, istatistik, sunucu saati ve editör PIN oturumu çalışır (V62.1).');
 if (!A.kokenler.length) console.warn('Uyarı: IZINLI_KOKENLER boş; tarayıcıdan gelen hiçbir istek kabul edilmez.');
 fs.mkdirSync(path.dirname(A.db), {recursive: true});
 const db = new DatabaseSync(A.db);
@@ -95,7 +95,7 @@ function hizSiniri(ip, ad, n, ms) { const k = ad + ':' + ip, s = Date.now(), L =
 const EPIN = require('./editor_pin.js')(db, {yanit, govdeOku, hizSiniri, ozet});
 function oturumBul(req) { const m = /^Bearer ([A-Za-z0-9_-]{20,})$/.exec(req.headers.authorization || ''); if (!m) return null; const o = Q.otBul.get(ozet(m[1]), Date.now()); if (!o) return null; return {o, u: Q.kulId.get(o.kullanici_id), ham: m[1]}; }
 /* V61: Altın Mod erişim politikası, giriş günleri ve istatistikler (sunucu/altin_istatistik.js) */
-const ALIS = require('./altin_istatistik.js')(db, {yanit, govdeOku, hizSiniri, oturumBul, roller});
+const ALIS = require('./altin_istatistik.js')(db, {yanit, govdeOku, hizSiniri, oturumBul, roller, editorOturumu: (req) => EPIN.editorOturumu(req)});
 function veriGecerli(v) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
   return Object.keys(v).every((k) => VERI_ANAHTAR.includes(k) && v[k] && typeof v[k] === 'object');
@@ -129,14 +129,15 @@ const bEditorJSON = (r) => ({id: r.id, tur: r.tur, kategori: r.kategori, aciklam
 /* ---------- uç noktalar ---------- */
 async function isle(req, res) {
   const koken = req.headers.origin || '', izinli = A.kokenler.includes(koken);
-  const cors = izinli ? {'Access-Control-Allow-Origin': koken, 'Vary': 'Origin', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Editor-Oturum', 'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, OPTIONS', 'Access-Control-Max-Age': '600'} : {};
+  const cors = izinli ? {'Access-Control-Allow-Origin': koken, 'Vary': 'Origin', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Editor-Oturum', 'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS', 'Access-Control-Expose-Headers': 'Date', 'Access-Control-Max-Age': '600'} : {};
   const url = new URL(req.url, 'http://x'), yol = url.pathname, ip = req.socket.remoteAddress || '';
   if (req.method === 'OPTIONS') return yanit(res, izinli ? 204 : 403, undefined, cors);
-  if (yol === '/api/saglik') return yanit(res, 200, {ok: true}, cors);
+  if (yol === '/api/saglik') return yanit(res, 200, {ok: true, zaman: Date.now(), google: !!A.clientId}, cors);   // V62.1: sunucu saati (uygulamanın gün sayımı için)
   if (koken && !izinli) return yanit(res, 403, {hata: 'Bu adresten gelen isteklere izin verilmiyor.'});
   if (yol === '/api/yapilandirma' && req.method === 'GET') return yanit(res, 200, {googleClientId: A.clientId, veriAnahtarlari: VERI_ANAHTAR}, cors);
+  if (yol.startsWith('/api/') && ['/api/giris', '/api/ben', '/api/cikis', '/api/veri', '/api/hesap'].includes(yol) && !A.clientId) return yanit(res, 503, {kod: 'google-yok', hata: 'Bu sunucuda Google ile giriş yapılandırılmadı (GOOGLE_CLIENT_ID).'}, cors);
   if (yol.startsWith('/api/editor-pin/')) return EPIN(req, res, yol, ip, cors);
-  if (yol.startsWith('/api/altin/') || yol === '/api/olay' || yol === '/api/istatistik') { const r = await ALIS(req, res, yol, ip, cors); if (r !== null) return r; return yanit(res, 404, {hata: 'Bulunamadı'}, cors); }
+  if (yol.startsWith('/api/altin/') || yol === '/api/olay' || yol === '/api/olay/sil' || yol === '/api/istatistik') { const r = await ALIS(req, res, yol, ip, cors); if (r !== null) return r; return yanit(res, 404, {hata: 'Bulunamadı'}, cors); }
   if (yol === '/api/giris' && req.method === 'POST') {
     if (!hizSiniri(ip, 'giris', 20, 60e3)) return yanit(res, 429, {hata: 'Çok fazla deneme. Biraz bekleyin.'}, cors);
     const g = await govdeOku(req); let y;
@@ -151,6 +152,14 @@ async function isle(req, res) {
   if (!O) return yanit(res, 401, {hata: 'Oturum yok ya da süresi doldu.'}, cors);
   if (yol === '/api/ben' && req.method === 'GET') return yanit(res, 200, {kullanici: kulJSON(O.u)}, cors);
   if (yol === '/api/cikis' && req.method === 'POST') { Q.otSil.run(ozet(O.ham)); return yanit(res, 200, {ok: true}, cors); }
+  // V62.1: hesabı ve hesaba bağlı bütün verileri sil (Google Play hesap silme şartı). Bildirimler kimliksizleştirilir (içerik hatası kaydı editörde kalır, kişi bilgisi silinir).
+  if (yol === '/api/hesap' && req.method === 'DELETE') {
+    const id = O.u.id;
+    db.exec('BEGIN');
+    try { db.prepare('DELETE FROM veri WHERE kullanici_id=?').run(id); db.prepare('UPDATE bildirim SET kullanici_id=0, anonim=1 WHERE kullanici_id=?').run(id); db.prepare('DELETE FROM oturum WHERE kullanici_id=?').run(id); db.prepare('DELETE FROM kullanici WHERE id=?').run(id); db.exec('COMMIT'); }
+    catch (e) { db.exec('ROLLBACK'); throw e; }
+    return yanit(res, 200, {ok: true, silindi: true}, cors);
+  }
   if (yol === '/api/veri' && req.method === 'GET') { const v = Q.veriAl.get(O.u.id); return yanit(res, 200, v ? {surum: v.surum, veri: JSON.parse(v.icerik), guncelleme: v.guncelleme} : {surum: 0, veri: {}, guncelleme: null}, cors); }
   if (yol === '/api/veri' && req.method === 'PUT') {
     if (!hizSiniri(ip, 'veri:' + O.u.id, 60, 60e3)) return yanit(res, 429, {hata: 'Çok sık kayıt.'}, cors);

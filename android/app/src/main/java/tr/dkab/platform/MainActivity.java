@@ -115,6 +115,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
         applySystemBarInsets();
+        geriKaydet();
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -479,10 +480,24 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
-        if (customView != null) { hideCustomView(); return; }
-        // Uygulama sayfa geçişlerini ve açılır pencereleri history.pushState ile kaydediyor.
-        if (web.canGoBack()) { web.goBack(); return; }
+        if (geriIsle()) return;
         super.onBackPressed();
+    }
+
+    /** Uygulama sayfa geçişlerini ve açılır pencereleri history.pushState ile kaydediyor; geri önce bunları kapatır. */
+    private boolean geriIsle() {
+        if (customView != null) { hideCustomView(); return true; }
+        if (web != null && web.canGoBack()) { web.goBack(); return true; }
+        return false;
+    }
+
+    /** V62.1: hedef API 36'da (Android 16) onBackPressed çağrılmaz (öngörülü geri). Android 13+ geri olayı buradan gelir;
+     *  gidilecek sayfa yoksa uygulama eskisi gibi arka plana alınır. */
+    private void geriKaydet() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                () -> { if (!geriIsle()) moveTaskToBack(true); });
     }
 
     @Override

@@ -1,6 +1,6 @@
 # Sunucu, Gmail girişi ve APK kurulumu (adım adım)
 
-Bu rehber V51.6 için yazıldı. Kod tarafında yapılabilen her şey hazır:
+Bu rehber V51.6 için yazıldı; V62.1 bölümü en günceldir. Kod tarafında yapılabilen her şey hazır:
 
 - APK: `apk/din-kulturu-v51.6.apk`
 - Sunucu paketi: `sunucu/Dockerfile`
@@ -12,9 +12,27 @@ Aşağıdaki **3 adımı yalnız siz yapabilirsiniz**, çünkü sizin hesapları
 
 ---
 
+## V62.1 — Sunucuyu yayına almak (Altın kilidi bütün kullanıcılara, istatistikler, sunucu saati)
+
+Sunucu olmadan uygulama eksiksiz çalışır. Sunucu yalnız şunlar için gerekir: editörün **genel kilit / kullanıcıya özel izin** kararlarının **bütün kullanıcılara** ulaşması, **bütün kullanıcıların** istatistikleri ve giriş günlerinin sunucu saatiyle sayılması. **Google Cloud ve Gmail ayarı GEREKMEZ** (giriş yine telefondaki Google hesabıyla).
+
+1. **Render hesabı:** https://render.com → GitHub hesabınızla kaydolun. Ödeme bilgisi istenir: kalıcı disk yalnız ücretli planda var (Starter, aylık yaklaşık 7 $ + 1 GB disk için yaklaşık 0,25 $). Ücretsiz planda disk olmadığı için veriler her yeniden başlatmada silinir; önerilmez.
+2. **Kurulum anahtarı uydurun:** en az 12 karakterlik, başka yerde kullanmadığınız bir parola (ör. dört rastgele kelime). Bunu kimseyle paylaşmayın, sohbete de yazmayın.
+3. Render panelinde **New → Blueprint** → `thrclvr1/Thrclvr` deposunu seçin → Render `render.yaml` dosyasını okur. Sorulan değerlerden yalnız **`EDITOR_KURULUM_ANAHTARI`** kutusuna 2. adımdaki parolayı yazın; diğerlerini **boş bırakın**. **Apply** deyin.
+4. 5–10 dakika bekleyin. Servis sayfasının üstünde adres görünür (örnek `https://dkab-sunucu.onrender.com`). Tarayıcıda adresin sonuna `/api/saglik` ekleyip açın: `{"ok":true,...}` görmelisiniz.
+5. **Uygulamada (editör/yönetici olarak):** Editör Onay Alanı › **Altın Mod Yönetimi** › en üstte **Sunucu bağlantısı**:
+   - Adres kutusuna sunucu adresini yazın → **Adresi kaydet** → “çalışıyor” yazmalı.
+   - **İlk kurulum** bölümünü açın → kurulum anahtarını ve yeni **6 haneli sunucu editör PIN'ini** yazın → **Kur ve bağlan**. (Bir kez yapılır.)
+   - Sonraki seferlerde yalnız PIN → **Bağlan**.
+   - Artık “Kaydet” dediğiniz kararlar **bütün kullanıcılara** gider; **İstatistikler** bütün kullanıcıları gösterir.
+6. **Öğrencilerin telefonları için:** sunucu adresini bana (sohbette) yazın; adresi `tools/v62_1/hizmet.json` içine gömüp uygulamayı yeniden derlerim. (Adres gizli değildir; parolayı ya da kurulum anahtarını YAZMAYIN.) O sürümden itibaren her telefon kilit kararlarını ve sunucu saatini sunucudan alır.
+7. **Gizlilik sayfası:** `gizlilik.html` ve `hesap-silme.html` GitHub Pages'te yayında olmalı (Google Play bu adresleri ister): `https://thrclvr1.github.io/Thrclvr/gizlilik.html`. Bunun için V62.1 dalının GitHub Pages'in yayınladığı dala (genellikle `main`) birleştirilmesi gerekir.
+
+Sorun olursa: Render › servis › **Logs** sekmesindeki son satırları bana yazın (parola içermez).
+
 ## Hiç kurulum olmadan (V58.0): giriş ekranı, sınıf seçimi, telefondaki Google hesabıyla giriş, tek yönetici, Google yedeği
 
-`apk/din-kulturu-v62.0.apk` dosyasını telefona kurun. Google Play için `apk/play/din-kulturu-v62.0.aab` dosyasını kullanın. Hiçbir ayar gerekmez. (Aynı imza anahtarıyla imzalı; önceki sürümün üzerine güncelleme olarak kurulur, veriler korunur.)
+`apk/din-kulturu-v62.1.apk` dosyasını telefona kurun. Google Play için `apk/play/din-kulturu-v62.1.aab` dosyasını kullanın. Hiçbir ayar gerekmez. (Aynı imza anahtarıyla imzalı; önceki sürümün üzerine güncelleme olarak kurulur, veriler korunur.)
 
 - **Uygulama açılınca önce giriş ekranı gelir** (içerik görünmez). Yalnız iki seçenek var: **Google ile giriş** (telefonun hesap listesi açılır) ya da **Misafir olarak devam et**. Bir kez seçen kişiye tekrar sorulmaz; “Çıkış yap” giriş ekranını geri getirir.
 - **Öğrenci:** “Google ile giriş” → telefonun kendi hesap listesi açılır → hesabınızı seçin. Ya da “Misafir olarak devam et”. Ardından **“Hangi sınıfta okuyorsun?”** (Profilim'den değiştirilebilir; eski ilerleme silinmez).

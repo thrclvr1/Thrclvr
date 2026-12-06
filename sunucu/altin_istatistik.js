@@ -13,7 +13,7 @@
 // Gün: sunucu saatiyle Europe/Istanbul takvim günü (cihaz saatinin değiştirilmesi sunucudaki günleri etkilemez).
 'use strict';
 module.exports = function (db, D) {
-  const {yanit, govdeOku, hizSiniri, oturumBul, roller} = D;
+  const {yanit, govdeOku, hizSiniri, oturumBul, roller} = D, edOt = D.editorOturumu || (() => false);
   db.exec(`CREATE TABLE IF NOT EXISTS ayar(ad TEXT PRIMARY KEY, deger TEXT NOT NULL, guncelleme TEXT);
 CREATE TABLE IF NOT EXISTS kimlik(k TEXT PRIMARY KEY, ilk_gun TEXT NOT NULL, kayitli INTEGER NOT NULL DEFAULT 0, sinif INTEGER, son_gun TEXT);
 CREATE TABLE IF NOT EXISTS olay_gun(k TEXT NOT NULL, gun TEXT NOT NULL, acilis INTEGER NOT NULL DEFAULT 0, oturum INTEGER NOT NULL DEFAULT 0, sure INTEGER NOT NULL DEFAULT 0, se INTEGER NOT NULL DEFAULT 0, sa INTEGER NOT NULL DEFAULT 0, bolum TEXT NOT NULL DEFAULT '{}', sunucu INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(k, gun));
@@ -30,6 +30,10 @@ CREATE INDEX IF NOT EXISTS olay_gun_g ON olay_gun(gun);`);
     aralik: db.prepare('SELECT * FROM olay_gun WHERE gun>=? AND gun<=?'),
     kimHepsi: db.prepare('SELECT k, ilk_gun, kayitli, sinif, son_gun FROM kimlik')
   };
+
+  /* ---------- saklama süresi: 730 günden eski anonim kayıtlar silinir (gizlilik politikası) ---------- */
+  const temizle = () => { try { const sinir = new Date(Date.now() - 730 * 864e5).toISOString().slice(0, 10); db.prepare('DELETE FROM olay_gun WHERE gun < ?').run(sinir); db.prepare("DELETE FROM kimlik WHERE COALESCE(son_gun, ilk_gun) < ?").run(sinir); } catch (e) { console.warn('saklama temizliği', e.message); } };
+  temizle(); const tz = setInterval(temizle, 24 * 3600e3); if (tz.unref) tz.unref();
 
   /* ---------- gün (sunucu saati, Türkiye) ---------- */
   const fmt = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'});
@@ -50,7 +54,8 @@ CREATE INDEX IF NOT EXISTS olay_gun_g ON olay_gun(gun);`);
     for (const [a, b] of Object.entries(L).slice(0, 5000)) { if (!KOD.test(a) || !['ver', 'engel'].includes(b)) return null; k[a] = b; }
     return {v: 1, genel: g.genel, kilit: !!g.kilit, odulAltin: g.odulAltin !== false, odulSistemi: g.odulSistemi !== false, kullanicilar: k};
   }
-  const editorMu = (req) => { const O = oturumBul(req); return O && roller(O.u).includes('editor') ? O : null; };
+  // editör: Google oturumu + EDITOR_EPOSTALARI rolü YA DA sunucu taraflı editör PIN oturumu (X-Editor-Oturum, V62.1)
+  const editorMu = (req) => { if (edOt(req)) return {pin: true}; const O = oturumBul(req); return O && roller(O.u).includes('editor') ? O : null; };
 
   /* ---------- istatistik ---------- */
   const BOLUM = /^[a-z0-9]{2,12}$/;
@@ -116,6 +121,13 @@ CREATE INDEX IF NOT EXISTS olay_gun_g ON olay_gun(gun);`);
       }
       if (!Q.gunAl.get(k, bg) || !Q.gunAl.get(k, bg).sunucu) Q.gunYaz.run(k, bg, 0, 0, 0, 0, 0, (Q.gunAl.get(k, bg) || {}).bolum || '{}', 1);   // bugün: sunucu saatiyle giriş günü
       return yanit(res, 200, {bugun: bg, gunler: Q.gunler.all(k).map((r) => r.gun).reverse(), yazilan: yaz}, cors);
+    }
+    if (yol === '/api/olay/sil' && req.method === 'POST') {   // V62.1: kullanıcı kendi anonim kullanım kayıtlarını siler (kimliği yalnız kendi cihazı bilir)
+      if (!hizSiniri(ip, 'olay-sil', 20, 60e3)) return yanit(res, 429, {hata: 'Çok sık.'}, cors);
+      const k = String((await govdeOku(req)).k || '');
+      if (!/^[ga]:[A-Za-z0-9_-]{8,80}$/.test(k)) return yanit(res, 400, {hata: 'Geçersiz kimlik.'}, cors);
+      const n = db.prepare('DELETE FROM olay_gun WHERE k=?').run(k).changes; db.prepare('DELETE FROM kimlik WHERE k=?').run(k);
+      return yanit(res, 200, {ok: true, silinen: n}, cors);
     }
     if (yol === '/api/istatistik' && req.method === 'GET') {
       if (!editorMu(req)) return yanit(res, 403, {hata: 'Bu işlem için editör yetkisi gerekir.'}, cors);

@@ -1,0 +1,72 @@
+[
+ {
+  "ad": "A1 sürüm V62.1, index.html aynı; bütün veri/müzik/görsel/tema blokları V62.0 ile bayt bayt aynı; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta ve kurulum anahtarı yok",
+  "ok": true,
+  "a": "{\"degisen\":[]}"
+ },
+ {
+  "ad": "G1 Geometrik avatarlar (Yıldız Gülü, Geçme, Çini) ve “Geometrik” kategorisi kaldırıldı: 10 avatar, 3 kategori",
+  "ok": true,
+  "a": "{\"avatar\":[\"kitap\",\"kalem\",\"yaprak\",\"dag\",\"dalga\",\"agac\",\"kus\",\"fener\",\"kristal\",\"altinkapi\"],\"kat\":[\"bilgi\",\"doga\",\"nadir\"]}"
+ },
+ {
+  "ad": "G2 Madalya, çerçeve ve avatarlarda yıldız/çokgen yolu kalmadı (sekizgen, sekiz kollu yıldız, ışınlı/dilimli kenar yok); isimlik yıldız deseni ve unvan baklava işareti kaldırıldı",
+  "ok": true,
+  "a": "{\"madalya\":{\"ilk-adim\":0,\"istikrar\":0,\"altin-yolcu\":0,\"kasif\":0,\"sadik\":0,\"uzun\":0,\"sandikci\":0,\"koleksiyoncu\":0,\"haftasonu\":0,\"donus\":0},\"cerceve\":{\"yalin\":0,\"altin\":0,\"cift\":0,\"bronz\":0,\"hale\":0,\"inci\":0,\"zumrut\":0},\"avatar\":{\"kitap\":0,\"kalem\":0,\"fener\":0,\"yaprak\":0,\"dag\":0,\"dalga\":0,\"agac\":0,\"kus\":0,\"altinkapi\":0,\"kristal\":0},\"isimlik\":0,\"unvan\":\"50%\"}"
+ },
+ {
+  "ad": "G3 Kaldırılan avatarı seçmiş kullanıcının kaydı silinmez; profil başlığı hata vermeden varsayılan (Kitap) görünümle çizilir",
+  "ok": true,
+  "a": "{\"secili\":\"yildizgulu\",\"baslik\":true}"
+ },
+ {
+  "ad": "H1 Editör sunucu adresini girer ve sınar (“çalışıyor”); sunucuda PIN yokken bağlanma “önce ilk kurulum” der; yanlış kurulum anahtarı reddedilir; doğru anahtarla PIN belirlenir ve editör oturumu açılır",
+  "ok": true,
+  "a": "{\"once\":\"Sunucu bağlantısı\\n\\nSunucu adresi yok. Kararlar ve istatistikler yalnız bu cihazda. Sunucu kurulunca adresi buraya yaz (kurulum: docs/KURULUM_SUNUCU_VE_APK.md).\\n\\nAdresi kaydet\\nSına\",\"adres\":{\"kayit\":true,\"calisiyor\":true},\"pinYok\":\"Sunucuda editör PIN’i henüz yok. Önce “İlk kurulum”u yap.\",\"yanlis\":\"Kurulum anahtarı hatalı.\",\"kuruldu\":{\"mesaj\":\"Sunucuda editör PIN’i belirlendi; bağlandın.\",\"oturum\":true},\"kaydet\":\"Kaydedildi: sunucuya yazıldı; bütün kullanıcılar bir sonraki açılışta (en geç 10 dk içinde) bu kararla çalışır.\",\"zaman\":\"dkab-sunucusu\"}"
+ },
+ {
+  "ad": "H2 Editörün genel kilit kararı SUNUCUYA yazılır (bütün kullanıcılar için); ekran bunu söyler",
+  "ok": true,
+  "a": "{\"pol\":{\"v\":1,\"t\":1796560855196,\"genel\":\"kapali\",\"kilit\":true,\"odulAltin\":true,\"odulSistemi\":true,\"kullanici\":null},\"mesaj\":\"Kaydedildi: sunucuya yazıldı; bütün kullanıcılar bir sonraki açılışta (en geç 10 dk içinde) bu kararla çalışır.\"}"
+ },
+ {
+  "ad": "H3 Sunucu adresi varken gün sayımının saati DKAB sunucusundan alınır",
+  "ok": true,
+  "a": "dkab-sunucusu"
+ },
+ {
+  "ad": "H4 Başka bir öğrenci cihazı editörün kilidini sunucudan alır: Altın “ŞU AN KAPALI”; gün sunucu saatiyle kaydedilir",
+  "ok": true,
+  "a": "{\"neden\":\"kilit\",\"kaynak\":\"sunucu\",\"sgun\":[\"2026-12-06\"]}"
+ },
+ {
+  "ad": "H5 Editör istatistikleri sunucudan okur (Google oturumu olmadan, editör PIN oturumuyla): iki cihaz, bugün 2 aktif; “yalnız bu cihaz” uyarısı yok",
+  "ok": true,
+  "a": "{\"kaynak\":\"sunucu\",\"toplam\":2,\"bugun\":2,\"uyari\":false}"
+ },
+ {
+  "ad": "P1 Profilim › Gizlilik ve verilerim: anonim istatistik anahtarı (kapatınca hiçbir şey gönderilmez), sunucudaki anonim kayıtları silme, bu cihazdaki verileri silme, gizlilik politikası bağlantısı",
+  "ok": true,
+  "a": "{\"bolum\":true,\"dugme\":[\"Sunucudaki anonim kayıtlarımı sil\",\"Bu cihazdaki bütün verilerimi sil\"],\"link\":\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\",\"kapali\":\"kullanıcı kapattı\"}"
+ },
+ {
+  "ad": "P2 Bu cihazdaki bütün verilerimi sil: yanlış onayla bir şey silinmez; “SİL” ile bütün uygulama verisi silinir, sunucudaki anonim kaydı da silinir (2 → 1), Android yedeği geri getirmesin diye işaret yazılır; uygulama temiz açılır",
+  "ok": true,
+  "a": "{\"once\":2,\"kalan\":1,\"sonra\":{\"anahtar\":[\"dk-kasa53\",\"dk-odul61\",\"dk-tema54\",\"dk-anon61\",\"dk2\",\"dk-yedek522\",\"dk-zaman62\",\"dk-olcum61\"],\"isaret\":{\"v\":1,\"t\":\"2026-12-06T12:41:03.594Z\",\"silindi\":1},\"gun\":1}}"
+ },
+ {
+  "ad": "M1 360 px’te yatay taşma yok (Altın Mod Yönetimi › Sunucu bağlantısı, Profilim › Gizlilik)",
+  "ok": true,
+  "a": "[]"
+ },
+ {
+  "ad": "Y1 Gizlilik politikası ve hesap/veri silme sayfaları depoda (GitHub Pages ile yayınlanır); kişisel e-posta adresi içermez",
+  "ok": true,
+  "a": ""
+ },
+ {
+  "ad": "Z9 Sayfa hatası yok",
+  "ok": true,
+  "a": "[]"
+ }
+]

@@ -37,12 +37,12 @@ val webKopyala = tasks.register<WebVarliklariniKopyala>("webVarliklariniKopyala"
 
 android {
     namespace = "tr.dkab.platform"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "tr.dkab.platform"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = surum.first
         versionName = surum.second
     }
