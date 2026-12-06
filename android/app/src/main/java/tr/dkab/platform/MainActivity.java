@@ -238,6 +238,7 @@ public class MainActivity extends Activity {
             if ("hesap-sec".equals(tur)) { hesapSec(yanit); return; }
             if ("yedek-yaz".equals(tur)) { yedekYaz(o.optString("veri", "")); return; }
             if ("yedek-oku".equals(tur)) { yedekOku(yanit); return; }
+            if ("zaman".equals(tur)) { zaman(yanit); return; }
             if (!"kaydet".equals(tur)) return;
             String ad = o.optString("ad", "dosya");
             String veri = o.optString("veri", "");
@@ -385,6 +386,36 @@ public class MainActivity extends Activity {
             if (veri != null) o.put("veri", veri);
             yanit.postMessage(o.toString());
         } catch (Exception ignored) { }
+    }
+
+    /* V62: güvenilir zaman. Önce cihazın ağ saati (Android 13+, NITZ/NTP; kullanıcı değiştiremez), yoksa
+       HTTPS yanıtının Date başlığı. İstekte kullanıcı verisi yoktur. Ağ işi arka planda, yanıt ana iş parçacığında. */
+    private void zaman(JavaScriptReplyProxy yanit) {
+        new Thread(() -> {
+            long ag = 0, http = 0;
+            if (Build.VERSION.SDK_INT >= 33) {
+                try { ag = android.os.SystemClock.currentNetworkTimeClock().millis(); } catch (Exception ignored) { ag = 0; }
+            }
+            if (ag == 0) {
+                java.net.HttpURLConnection c = null;
+                try {
+                    c = (java.net.HttpURLConnection) new java.net.URL("https://www.google.com/generate_204").openConnection();
+                    c.setRequestMethod("HEAD"); c.setConnectTimeout(5000); c.setReadTimeout(5000); c.setUseCaches(false);
+                    c.connect(); http = c.getDate();
+                } catch (Exception ignored) { http = 0; } finally { if (c != null) c.disconnect(); }
+            }
+            final long a = ag, h = http;
+            runOnUiThread(() -> {
+                try {
+                    JSONObject o = new JSONObject();
+                    o.put("tur", "zaman");
+                    o.put("ok", a > 0 || h > 0);
+                    if (a > 0) o.put("ag", a);
+                    if (h > 0) o.put("http", h);
+                    yanit.postMessage(o.toString());
+                } catch (Exception ignored) { }
+            });
+        }).start();
     }
 
     private void googleCikis() {

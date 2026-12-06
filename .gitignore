@@ -79,3 +79,5 @@ tests/v60_1/.gerileme/
 tools/v61/.okunur/
 tests/v61/.gerileme/
 tools/v61/__pycache__/
+tools/v62/.okunur/
+tests/v62/.gerileme/

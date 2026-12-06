@@ -1,0 +1,117 @@
+[
+ {
+  "ad": "A1 sürüm V62.0, index.html aynı; bütün veri/müzik/görsel/tema blokları V61.0 ile bayt bayt aynı; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok; Android köprüsünde “zaman” (ağ saati + Date başlığı)",
+  "ok": true,
+  "a": "{\"degisen\":[]}"
+ },
+ {
+  "ad": "G1 Avatarlar yeniden çizildi: 13 avatar, 4 kategori (Bilgi ve eğitim 3, Geometrik 3, Doğa ve keşif 5, Özel ve nadir 2), her birinin açıklaması var; metal/emaye geçişleri ortak tanımlarda (resim dosyası yok); bir avatar en çok ~4 KB SVG",
+  "ok": true,
+  "a": "{\"tanim\":21,\"avatar\":13,\"kat\":[\"bilgi\",\"doga\",\"geo\",\"nadir\"],\"katSay\":{\"bilgi\":3,\"geo\":3,\"doga\":5,\"nadir\":2},\"avBoy\":1968,\"avAcik\":true,\"cerceve\":7,\"cerceveFarkli\":7,\"madalya\":10,\"madalyaFarkli\":10,\"metal\":[\"ag\",\"au\",\"cu\",\"pt\"],\"isimlik\":4,\"unvan\":5,\"raster\":false}"
+ },
+ {
+  "ad": "G2 Profil çerçeveleri birbirinden yapıca farklı (7/7 farklı çizim, yalnız renk değişimi değil); rozetler 10 farklı madalya biçimi, bronz/gümüş/altın/platin yüzeyler; 4 isimlik, 5 unvan",
+  "ok": true,
+  "a": "{\"tanim\":21,\"avatar\":13,\"kat\":[\"bilgi\",\"doga\",\"geo\",\"nadir\"],\"katSay\":{\"bilgi\":3,\"geo\":3,\"doga\":5,\"nadir\":2},\"avBoy\":1968,\"avAcik\":true,\"cerceve\":7,\"cerceveFarkli\":7,\"madalya\":10,\"madalyaFarkli\":10,\"metal\":[\"ag\",\"au\",\"cu\",\"pt\"],\"isimlik\":4,\"unvan\":5,\"raster\":false}"
+ },
+ {
+  "ad": "K1 Koleksiyon 7 kategori (Avatarlarım, Çerçevelerim, Rozetlerim, Renk koleksiyonum, İsimliklerim, Unvanlarım, Sandıklarım); her kategoride kazanılan ve kilitli öğeler, kilitlilerin koşulu yazıyor",
+  "ok": true,
+  "a": "{\"avatar\":{\"on\":2,\"kilit\":11,\"kosul\":true},\"cerceve\":{\"on\":1,\"kilit\":6,\"kosul\":true},\"rozet\":{\"on\":1,\"kilit\":9,\"kosul\":true},\"palet\":{\"on\":1,\"kilit\":5,\"kosul\":true},\"isimlik\":{\"on\":1,\"kilit\":3,\"kosul\":true},\"unvan\":{\"on\":1,\"kilit\":4,\"kosul\":true},\"sandik\":{\"on\":0,\"kilit\":6,\"kosul\":true}}"
+ },
+ {
+  "ad": "K2 Ödüle dokununca büyük önizleme açılır (≥200 px, açıklama, durum); kilitli ödül öğrenciye kullandırılmaz (düğme yok, seçim reddedilir); kazanılmış avatar seçilir ve profil başlığında çerçevesiyle, isimlik ve unvanla görünür",
+  "ok": true,
+  "a": "{\"sekme\":[\"Avatarlarım\",\"Çerçevelerim\",\"Rozetlerim\",\"Renk koleksiyonum\",\"İsimliklerim\",\"Unvanlarım\",\"Sandıklarım\"],\"kat\":{\"avatar\":{\"on\":2,\"kilit\":11,\"kosul\":true},\"cerceve\":{\"on\":1,\"kilit\":6,\"kosul\":true},\"rozet\":{\"on\":1,\"kilit\":9,\"kosul\":true},\"palet\":{\"on\":1,\"kilit\":5,\"kosul\":true},\"isimlik\":{\"on\":1,\"kilit\":3,\"kosul\":true},\"unvan\":{\"on\":1,\"kilit\":4,\"kosul\":true},\"sandik\":{\"on\":0,\"kilit\":6,\"kosul\":true}},\"kilitOn\":{\"svg\":true,\"boy\":210,\"kosul\":true,\"dugme\":false,\"aciklama\":true},\"secilemez\":true,\"kalem\":\"kalem\",\"baslik\":{\"pf\":true,\"isim\":true,\"unvan\":\"Bilgi Yolcusu\"}}"
+ },
+ {
+  "ad": "P1 Öğrenci kazanmadığı paleti hiçbir modda seçemez (Bronz: Elmas/Altın/Öğretmen seçimleri boş kalır)",
+  "ok": true,
+  "a": "{\"s\":[\"\",\"\",\"\"],\"attr\":null}"
+ },
+ {
+  "ad": "P2 Elmas modunda kazanılmış palet uygulanır: gece ve gündüzde arka plan, kartlar, vurgu (menü/düğme/sekme) paletin Elmas karşılığından; asıl Elmas renklerine dönülebilir; sekme çizgisi Elmas alt menüsünde",
+  "ok": true,
+  "a": "{\"gece\":{\"p61-zumrut\":{\"bg\":true,\"pri\":true,\"kart\":true,\"attr\":\"p61-zumrut/gece\",\"cz\":true},\"p61-bordo\":{\"bg\":true,\"pri\":true,\"kart\":true,\"attr\":\"p61-bordo/gece\",\"cz\":true}},\"gunduz\":{\"p61-zumrut\":{\"bg\":true,\"pri\":true,\"kart\":true,\"attr\":\"p61-zumrut/gunduz\",\"cz\":true},\"p61-bordo\":{\"bg\":true,\"pri\":true,\"kart\":true,\"attr\":\"p61-bordo/gunduz\",\"cz\":true}}}"
+ },
+ {
+  "ad": "P3 Öğretmen modunda kazanılmış palet uygulanır: gündüz/gece öğretmen renkleri ve kazanım kartı paletin öğretmen karşılığından; öğretmenin asıl teması (kayıt) değişmez; sekme çizgisi öğretmen sekmelerinde",
+  "ok": true,
+  "a": "{\"gece\":{\"p61-inci\":{\"bg\":true,\"card\":true,\"attr\":\"p61-inci/gece\",\"kz\":true,\"cz\":true},\"p61-zumrut\":{\"bg\":true,\"card\":true,\"attr\":\"p61-zumrut/gece\",\"kz\":true,\"cz\":true}},\"gunduz\":{\"p61-inci\":{\"bg\":true,\"card\":true,\"attr\":\"p61-inci/gunduz\",\"kz\":true,\"cz\":true},\"p61-zumrut\":{\"bg\":true,\"card\":true,\"attr\":\"p61-zumrut/gunduz\",\"kz\":true,\"cz\":true}}}"
+ },
+ {
+  "ad": "P4 Uygulama kapatılıp açılınca seçimler korunur: Altın=Bordo, Elmas=Gece, Öğretmen=Zümrüt, avatar=Kalem; Elmas ve öğretmen paletleri yeniden uygulanır",
+  "ok": true,
+  "a": "{\"s\":[\"p61-bordo\",\"p61-gece\",\"p61-zumrut\"],\"e\":\"p61-gece\",\"o\":\"p61-zumrut\",\"av\":\"kalem\"}"
+ },
+ {
+  "ad": "E1 Editör Tasarım Önizleme stüdyosu: 13 avatar, 7 çerçeve, 10 rozet (kazanılmış + kilitli görünüm), 6 palet × Elmas/Altın/Öğretmen × gündüz/gece (36 düğme)",
+  "ok": true,
+  "a": "{\"avatar\":13,\"cerceve\":7,\"madalya\":20,\"palet\":6,\"dugme\":36}"
+ },
+ {
+  "ad": "E2 Önizlemede kilitli ödüller denenir: Kristal avatar, Zümrüt çerçeve, Mürekkep isimlik, Altın Zihin unvanı ve paletler üç modda uygulanır; Altın gece, Öğretmen gündüz, Elmas gündüz görünümüne tek dokunuşla geçilir",
+  "ok": true,
+  "a": "{\"sahipOnce\":7,\"studyo\":{\"avatar\":13,\"cerceve\":7,\"madalya\":20,\"palet\":6,\"dugme\":36},\"acik\":true,\"uygulandi\":{\"e\":\"p61-bronz\",\"o\":\"p61-bordo\",\"a\":\"p61-gece\",\"av\":\"kristal\",\"baslikKristal\":true,\"serit\":true,\"kolOnz\":true},\"altin\":{\"on\":true,\"tema\":\"p61-zumrut\",\"pt\":\"gece\"},\"ogr\":{\"mod\":\"ogretmen\",\"tema\":\"p61-inci\",\"om\":\"gunduz\"},\"elm\":{\"mod\":\"elmas\",\"e\":\"p61-obsidyen\",\"m\":\"gunduz\"},\"kayitAyni\":true,\"bitti\":{\"acik\":false,\"e\":null,\"av\":\"kitap\",\"kayitAyni\":true,\"sahipSonra\":7}}"
+ },
+ {
+  "ad": "E3 Önizleme gerçek ödül kayıtlarını DEĞİŞTİRMEZ (kazanılmış ödüller, seçimler, Altın hakkı, sandıklar ve günler aynı; dk-odul61’e önizleme seçimi yazılmaz); bitirince gerçek seçimler geri gelir",
+  "ok": true,
+  "a": "{\"acik\":false,\"e\":null,\"av\":\"kitap\",\"kayitAyni\":true,\"sahipSonra\":7}"
+ },
+ {
+  "ad": "E4 Önizleme yalnız editör oturumunda: editör çıkışında kapanır; öğrenci tarayıcıya önizleme kaydı koysa bile kilitli ödül açılmaz",
+  "ok": true,
+  "a": "{\"cikis\":false,\"sahte\":false,\"e\":null,\"av\":\"kitap\",\"sahip\":false}"
+ },
+ {
+  "ad": "Z1 İnternet saati varken cihaz saati ileri alınsa da gün internet saatine göre sayılır (cihaz 6 Aralık, internet 1 Aralık → 1 Aralık); kartta uyarı",
+  "ok": true,
+  "a": "{\"gunler\":[\"2026-12-01\"],\"bekleyen\":[],\"kapali\":[],\"silinen\":1,\"zg\":\"2026-12-01\",\"toplam\":1,\"seri\":1,\"hak\":\"\",\"kazan\":\"\",\"palet\":[\"p61-obsidyen\"],\"guvenli\":true,\"kart\":\"Altın Yolculuk\\n15 gün art arda gir; 16. gün Altın Mod açılır. Altın Mod’a 15 gün.\\n1\\ngün seri\\nCihaz saatin internet saatinden farklı; günler internet saatine göre sayılıyor.\\nİleri tarihli 1 giriş günü internet saatiyle doğrulanamadığı için sayılmadı.\\nToplam 1 gün\\nSonraki ödül: İnce Altın · 2 gün\\nÖdüllerim · 7\"}"
+ },
+ {
+  "ad": "Z2 İnternet saati yokken günler “bekleyen” olarak kaydedilir; ödüle yalnız son doğrulanan günden sonraki 3 gün geçici sayılır (1 + 3 = 4), kalanı beklemede ve kartta yazar",
+  "ok": true,
+  "a": "{\"toplam\":4,\"bekleyen\":7,\"kart\":\"Altın Yolculuk\\n15 gün art arda gir; 16. gün Altın Mod açılır. Altın Mod’a 16 gün.\\n0\\ngün seri\\nİnternete bağlanınca bekleyen 4 giriş günün sayılacak.\\nİleri tarihl\"}"
+ },
+ {
+  "ad": "Z3 İnternet saati gelince ileri tarihli bekleyen günler silinir (gerçek gün 3 Aralık: 2 ve 3 onaylanır, 4–8 silinir; Z1’deki 6 Aralık ile toplam 6 silinen); sınırsız ilerleme yok",
+  "ok": true,
+  "a": "{\"gunler\":[\"2026-12-01\",\"2026-12-02\",\"2026-12-03\"],\"bekleyen\":[],\"kapali\":[],\"silinen\":6,\"zg\":\"2026-12-03\",\"toplam\":3,\"seri\":3,\"hak\":\"\",\"kazan\":\"\",\"palet\":[\"p61-obsidyen\"],\"guvenli\":true,\"kart\":\"Altın Yolculuk\\n15 gün art arda gir; 16. gün Altın Mod açılır. Altın Mod’a 13 gün.\\n3\\ngün seri\\nCihaz saatin internet saatinden farklı; günler internet saatine göre sayılıyor.\\nİleri tarihli 6 giriş günü internet saatiyle doğrulanamadığı için sayılmadı.\\nToplam 3 gün\\nSonraki ödül: Ödül sandığı · 2 gün\\nÖdüllerim · 8\"}"
+ },
+ {
+  "ad": "Z4 İnternetsiz geçen gerçek günler kaybolmaz: 7 gün çevrimdışı (geçici sayım 4) → internet saati 7 Aralık’ı doğrulayınca 7 günün hepsi sayılır",
+  "ok": true,
+  "a": "{\"once\":4,\"sonra\":7,\"seri\":7}"
+ },
+ {
+  "ad": "R1 Ödül sistemi durdurulunca girişler kaydedilir ama ödüle sayılmaz: 15–16. günler kapalı; hak ve Altın verilmez; Zümrüt (16. gün) yok",
+  "ok": true,
+  "a": "{\"gunler\":[\"2026-12-01\",\"2026-12-02\",\"2026-12-03\",\"2026-12-04\",\"2026-12-05\",\"2026-12-06\",\"2026-12-07\",\"2026-12-08\",\"2026-12-09\",\"2026-12-10\",\"2026-12-11\",\"2026-12-12\",\"2026-12-13\",\"2026-12-14\",\"2026-12-15\",\"2026-12-16\"],\"bekleyen\":[],\"kapali\":[\"2026-12-15\",\"2026-12-16\"],\"silinen\":0,\"zg\":\"2026-12-16\",\"toplam\":14,\"seri\":0,\"hak\":\"\",\"kazan\":\"\",\"palet\":[\"p61-obsidyen\",\"p61-inci\"],\"guvenli\":true,\"kart\":\"Altın Yolculuk\\nÖdül sistemi şu an durduruldu. Kazandığın ödüller saklı.\\n0\\ngün seri\\nToplam 14 gün\\nSonraki ödül: Zümrüt · 2 gün\\nSandığın hazır\\nÖdüllerim · 17\"}"
+ },
+ {
+  "ad": "R2 Sistem yeniden açılınca geriye dönük ödül verilmez: 17. gün toplam 15 (kapalı günler sayılmaz), seri kapalı günlerde kesildiği için 1; Zümrüt yok, Altın hakkı yok; önceden kazanılanlar (Obsidyen, İnci) duruyor",
+  "ok": true,
+  "a": "{\"acik\":{\"gunler\":[\"2026-12-01\",\"2026-12-02\",\"2026-12-03\",\"2026-12-04\",\"2026-12-05\",\"2026-12-06\",\"2026-12-07\",\"2026-12-08\",\"2026-12-09\",\"2026-12-10\",\"2026-12-11\",\"2026-12-12\",\"2026-12-13\",\"2026-12-14\",\"2026-12-15\",\"2026-12-16\",\"2026-12-17\"],\"bekleyen\":[],\"kapali\":[\"2026-12-15\",\"2026-12-16\"],\"silinen\":0,\"zg\":\"2026-12-17\",\"toplam\":15,\"seri\":1,\"hak\":\"\",\"kazan\":\"\",\"palet\":[\"p61-obsidyen\",\"p61-inci\"],\"guvenli\":true,\"kart\":\"Altın Yolculuk\\n15 gün art arda gir; 16. gün Altın Mod açılır. Altın Mod’a 15 gün.\\n1\\ngün seri\\nÖdül sistemi durdurulduğu 2 gün ödüle sayılmadı.\\nToplam 15 gün\\nSonraki ödül: Zümrüt · 1 gün\\nSandığın hazır\\nÖdüllerim · 17\"},\"r18\":16}"
+ },
+ {
+  "ad": "Y1 Gerçek ödül sistemi bozulmadı: 15 gün art arda → hak 15. gün; 16. gün Altın Mod açılır; Zümrüt 16. günde; yeni avatar Yıldız Gülü 7. günde",
+  "ok": true,
+  "a": "{\"hak\":\"2026-12-15\",\"kazan\":\"2026-12-16\"}"
+ },
+ {
+  "ad": "C1 Altın sekme çizgisi 6 paletin gündüz ve gece görünümünün hepsinde aktif sekmenin altında (12/12); rengi paletin vurgusundan",
+  "ok": true,
+  "a": "{\"p61-obsidyen/gece\":true,\"p61-obsidyen/gunduz\":true,\"p61-inci/gece\":true,\"p61-inci/gunduz\":true,\"p61-zumrut/gece\":true,\"p61-zumrut/gunduz\":true,\"p61-gece/gece\":true,\"p61-gece/gunduz\":true,\"p61-bordo/gece\":true,\"p61-bordo/gunduz\":true,\"p61-bronz/gece\":true,\"p61-bronz/gunduz\":true}"
+ },
+ {
+  "ad": "M1 360, 412 ve 768 px genişlikte yatay taşma yok (Profilim/koleksiyon, rozetler, renkler, palet önizlemesi, editör stüdyosu)",
+  "ok": true,
+  "a": "[]"
+ },
+ {
+  "ad": "Z9 Sayfa hatası yok",
+  "ok": true,
+  "a": "[]"
+ }
+]
