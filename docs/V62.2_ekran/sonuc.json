@@ -1,0 +1,150 @@
+{
+ "gecti": 28,
+ "toplam": 28,
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.2, index.html aynı; bütün veri/müzik/görsel/tema blokları V62.1 ile bayt bayt aynı; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok",
+   "ok": true,
+   "a": "{\"seed\":17,\"degisen\":[]}"
+  },
+  {
+   "ad": "D1 Eski takip kayıtları okunmuyor (bellekte boş oturum); favoriler, kaldığın yer ve editör yamaları okunuyor",
+   "ok": true,
+   "a": "{\"prog\":0,\"cards\":0,\"wrong\":0,\"mt\":0,\"t\":0,\"z\":0,\"fav\":{\"s\":[5],\"k\":[\"TPC-5-1-01\"]},\"son\":\"TPC-5-1-01\",\"patch\":true}"
+  },
+  {
+   "ad": "M1 Elmas açılıyor; alt menü 4 bölüm (Ana sayfa · Derslerim · Oyunlar · Profilim)",
+   "ok": true,
+   "a": "[\"Ana sayfa\",\"Derslerim\",\"Oyunlar\",\"Profilim\"]"
+  },
+  {
+   "ad": "C1 Çalışmam / Çalışma Masam / Sınıf sınıf ilerleme rotaları ana sayfaya döner",
+   "ok": true,
+   "a": "[\"home\",\"home\",\"home\"]"
+  },
+  {
+   "ad": "C2 Elmas ekranlarında ilerleme yüzdesi, günlük hedef, “öğrenildi/tamamlandı/oynandı” sayacı ve Çalışmam bağlantısı yok",
+   "ok": true,
+   "a": "{\"kalan\":[],\"gizli\":0}"
+  },
+  {
+   "ad": "M2 Altın açılıyor (koridor); menülerde Çalışmam yok; alt menü Koridor · Sınıfım · Oyunlar · Profilim",
+   "ok": true,
+   "a": "{\"view\":\"pdunya\",\"nav\":[\"Derslerim\",\"Oyunlar\",\"Profilim\"],\"dunya\":[],\"psinif\":[],\"pders\":[],\"profil46\":[],\"bn\":[\"Koridor\",\"Sınıfım\",\"Oyunlar\",\"Profilim\"],\"yonlen\":[\"pdunya\",\"pdunya\",\"pdunya\"],\"gizli\":0}"
+  },
+  {
+   "ad": "C3 Altın: Çalışma Masam, İlerlemem, Tekrar Planım, ünite “N/N tamamlandı” çubukları ve konu ilerlemesi yok; kaldırılan rotalar koridora döner",
+   "ok": true,
+   "a": "{\"kalan\":[],\"yonlen\":[\"pdunya\",\"pdunya\",\"pdunya\"]}"
+  },
+  {
+   "ad": "M3 Öğretmen Modu açılıyor (panel ve yıllık plan aynı)",
+   "ok": true,
+   "a": "{\"og\":true,\"mod\":\"ogretmen\"}"
+  },
+  {
+   "ad": "T1 Test sonucu doğru/yanlış/boş gösteriyor; her soru gözden geçirilebiliyor (senin cevabın + doğru cevap + açıklama); “Yanlışları yeniden çöz” aynı testte çalışıyor",
+   "ok": true,
+   "a": "{\"N\":7,\"sonuc\":{\"stats\":[1,1,5],\"rv\":7,\"no\":1,\"ok\":1,\"bos\":5,\"btn\":[\"Yanlışları yeniden çöz (1)\",\"Boşları çöz (5)\",\"Baştan başlat (karışık)\",\"Mod seç\"]},\"ac\":true,\"tekrar\":1}"
+  },
+  {
+   "ad": "T2 Eski “Son sonuç” ve “Yanlışlarımı çöz” geçmişi gösterilmiyor (merkezi geçmiş yok)",
+   "ok": true,
+   "a": "Mini Test\n\n7 soru · Kolay 7 · Orta 0 · Zor 0. Sorular her başlatışta karışık sırayla gelir; cevaplamadan geçebilirsin.\n\nÖğrenme modu\nCevabını verince doğru yanıt ve açıklama hemen görünür.\nSınav modu\nCevaplar test bitince, açıklamalarla birlikte gösterilir.\nTeste başla"
+  },
+  {
+   "ad": "D2 Test çözülünce diskteki takip kayıtları (prog, cards, wrong, mt, tests, gscore, ghist; ilerleme39 t/z; günlük sayaç) DEĞİŞMEDİ ve silinmedi; yamalar duruyor",
+   "ok": true,
+   "a": "{\"ayni\":true,\"t\":{\"TPC-5-1-01\":{\"Q-DKAB-5-0008\":0}},\"ca\":{\"v\":1,\"hedef\":30,\"gun\":{\"2026-11-01\":12},\"sg\":{\"2026-11-01\":{\"5\":12}}}}"
+  },
+  {
+   "ad": "K1 Kart çevirme, Biliyorum / Tekrar etmeliyim (sonraki karta geçer), Sonraki ve Karıştır çalışıyor",
+   "ok": true,
+   "a": "{\"cevir\":true,\"n\":9,\"i1\":1,\"i2\":2,\"i3\":3,\"karisti\":true,\"btn\":[\"Hepsi 9\",\"Yeni 7\",\"Tekrar 1\",\"Öğrendim 1\",\"Karışık sıra: açık\"],\"diskCards\":true}"
+  },
+  {
+   "ad": "K2 Kart istatistiği diske yazılmıyor; “Bugün tekrar”, “İlerlemeyi sıfırla” ve öğrenilen kart yüzdesi yok",
+   "ok": true,
+   "a": "[\"Hepsi 9\",\"Yeni 7\",\"Tekrar 1\",\"Öğrendim 1\",\"Karışık sıra: açık\"]"
+  },
+  {
+   "ad": "K3 Uygulama kapanıp açılınca kart oturumu sıfırlanıyor (kart durumu “yeni”)",
+   "ok": true,
+   "a": "{\"res\":{\"ok\":0,\"no\":0},\"st\":\"yeni\"}"
+  },
+  {
+   "ad": "L1 Kütüphane açılıyor; bellekte eski süre/ilk deneme/kazanım sayacı yok (0/boş), eski keşif duruyor",
+   "ok": true,
+   "a": "{\"sure\":0,\"ilk\":0,\"kz\":0,\"kesif\":[\"oda1:su\"]}"
+  },
+  {
+   "ad": "L2 Yeni keşif (açılan alan) cihaza yazılıyor; diskteki süre, ilk deneme ve kazanım sayacı ESKİ değerinde kalıyor (yeni süre/istatistik yazılmıyor)",
+   "ok": true,
+   "a": "{\"hedef\":\"gok\",\"panel\":true,\"kesif\":[\"oda1:su\",\"duzen:gok\"],\"sure\":777,\"ilk\":{\"esk:1\":1}}"
+  },
+  {
+   "ad": "L3 Yeniden açılınca keşifler duruyor (kaldığı yerden), süre yeniden sıfırdan",
+   "ok": true,
+   "a": "{\"kesif\":2,\"sure\":0}"
+  },
+  {
+   "ad": "O1 Altın Yolculuk bugünü sayıyor, ödül kaydı (dk-odul61) yazılıyor, koleksiyon açılıyor",
+   "ok": true,
+   "a": "{\"bugun\":true,\"odul\":true,\"kol\":true,\"gonder\":{\"ok\":false,\"neden\":\"kapalı (V62.2)\"}}"
+  },
+  {
+   "ad": "O2 Kullanım ölçümü (dk-olcum61) yazılmıyor ve gönderilmiyor; eski kayıt silinmedi",
+   "ok": true,
+   "a": "{\"olc\":{\"v\":1,\"g\":{\"2026-11-01\":{\"a\":2,\"o\":2,\"s\":600,\"se\":600,\"sa\":0,\"b\":{\"ders\":3}}}},\"gonder\":{\"ok\":false,\"neden\":\"kapalı (V62.2)\"}}"
+  },
+  {
+   "ad": "S1 Sunucu adresi boş; Profilim’de Sunucu ayarı, Google girişi kurulumu, anonim istatistik, sunucu silme düğmeleri ve kullanıcı kodu yok; cihaz verisi silme ve gizlilik bağlantısı var",
+   "ok": true,
+   "a": "{\"adres\":\"\",\"kod\":false,\"sil\":true}"
+  },
+  {
+   "ad": "S2 Editör: İstatistikler ekranı, Sunucu bağlantısı ve kullanıcıya özel erişim gizli; Altın Mod genel ayarları duruyor",
+   "ok": true,
+   "a": "{\"ist\":0,\"k\":\"\",\"altin\":true,\"ozel\":false,\"sunucu\":false}"
+  },
+  {
+   "ad": "Y1 Android yedeği paketi diskteki kayıtları aynen taşıyor (dondurulmuş takip kayıtları dahil; dönüştürme yok)",
+   "ok": true,
+   "a": "18"
+  },
+  {
+   "ad": "Y2 Yedekten geri yükleme: sınıf, ödüller geri geliyor; eski takip kayıtları diskte aynen, uygulama onları okumuyor",
+   "ok": true,
+   "a": "{\"sinif\":5,\"prog\":0,\"disk\":{\"DKAB-5-1-1\":{\"outcomeId\":\"DKAB-5-1-1\",\"mastery\":0.4,\"correct\":2,\"wrong\":3,\"lastReviewed\":\"2026-11-01\",\"nextReview\":\"2026-11-02\"}},\"odul\":true}"
+  },
+  {
+   "ad": "Y3 Hesap değişince (V46/V53 paketi) hesabın kayıtları diskte aynen kalıyor, belleğe takip verisi alınmıyor",
+   "ok": true,
+   "a": "{\"mem\":0,\"disk\":{\"X\":{\"correct\":1}}}"
+  },
+  {
+   "ad": "P1 “Bu cihazdaki bütün verilerimi sil” onayla bütün kayıtları siliyor (takip kayıtları, ödüller, Kütüphane); yedek işareti “silindi”; uyarı Android yedeği sınırını anlatıyor",
+   "ok": true,
+   "a": "{\"dk2\":[\"added\",\"patch\",\"raw\",\"prog\",\"cards\",\"dataVersion\",\"migrationLog\"],\"calis\":null,\"olcum\":null,\"oyun\":null,\"yedek\":{\"v\":1,\"t\":\"2026-12-06T15:45:12.508Z\",\"silindi\":1}}"
+  },
+  {
+   "ad": "R1 Kullanım rehberinde Çalışmam ve “ilerlemeni takip et” anlatımı yok",
+   "ok": true,
+   "a": "{\"calis\":false,\"ilerleme\":false,\"grup\":[\"genel\",\"altin\",\"elmas\",\"ders\",\"arama\",\"oyun\",\"ogretmen\",\"editor\"]}"
+  },
+  {
+   "ad": "H1 Bütün senaryolarda sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "H2 Sunucu adresi boşken uygulama hiçbir hizmete veri göndermiyor (tek dış istek: Google Fonts yazı tipi dosyası; V62.1’de de vardı, kullanıcı verisi taşımaz)",
+   "ok": true,
+   "a": "{\"veri\":[],\"yazitipi\":1}"
+  }
+ ],
+ "boyut": {
+  "v621": 11803134,
+  "v622": 11815283
+ }
+}

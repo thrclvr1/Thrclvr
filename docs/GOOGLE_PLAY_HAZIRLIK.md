@@ -1,4 +1,4 @@
-# Google Play'e yükleme rehberi (V62.1)
+# Google Play'e yükleme rehberi (V62.2)
 
 Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'da yapacağınız adımları sırayla anlatır. Kod tarafında gerekenler hazır.
 
@@ -6,7 +6,7 @@ Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'd
 
 | Ne | Dosya | Play Console'da nereye |
 |---|---|---|
-| Uygulama paketi (AAB) | `apk/play/din-kulturu-v62.1.aab` (versionCode 6201, hedef API 36 / Android 16) | Test ya da Üretim › Yeni sürüm |
+| Uygulama paketi (AAB) | `apk/play/din-kulturu-v62.2.aab` (versionCode 6202, hedef API 36 / Android 16) | Test ya da Üretim › Yeni sürüm |
 | Uygulama simgesi 512×512 | `docs/play/simge-512.png` | Mağaza girişi › Grafikler |
 | Tanıtım görseli 1024×500 | `docs/play/tanitim-1024x500.png` | Mağaza girişi › Grafikler |
 | Telefon ekran görüntüleri 1080×1920 (8 adet) | `docs/play/ekran/01…08-*.png` | Mağaza girişi › Telefon ekran görüntüleri |
@@ -56,9 +56,9 @@ SURELER VE DUALAR
 • Sureler ve dualar: Arapça metin, okunuş ve meal
 • Dinleme Merkezi
 
-ÇALIŞMAM
-• Günlük hedef ve çalışma takibi
-• Kaldığın yerden devam
+KALDIĞIN YERDEN DEVAM
+• Son açtığın konuya tek dokunuşla dön
+• Favori konular
 
 ALTIN YOLCULUK
 • Düzenli giriş yapan öğrenciler için görsel koleksiyon: avatarlar, çerçeveler, rozetler, renk paletleri
@@ -72,7 +72,8 @@ ALTIN YOLCULUK
 GİZLİLİK
 • Misafir olarak, hesap açmadan kullanılabilir
 • Reklam yok, uygulama içi satın alma yok
-• İlerleme telefonunuzda saklanır; isterseniz uygulama içinden tamamen silebilirsiniz
+• Çalışma takibi ve istatistik yok; ayarlar ve ödüller yalnız telefonunuzda saklanır
+• İsterseniz uygulama içinden tamamen silebilirsiniz
 ```
 
 **Grafikler:** simge, tanıtım görseli ve 8 telefon ekran görüntüsü (yukarıdaki tablo). Tablet ekran görüntüsü zorunlu değil.
@@ -95,30 +96,25 @@ GİZLİLİK
 
 ## 5. Veri güvenliği formu
 
-Yanıt, **sunucuyu kurup kurmadığınıza** göre değişir. Bugünkü V62.1 (sunucu adresi gömülü değil) için **A**; sunucu adresi gömülü sürümü yüklediğinizde formu **B**'ye göre güncelleyin.
+V62.2'den itibaren uygulamanın **sunucusu yoktur** (Render kullanılmıyor) ve kullanım istatistiği tutulmaz:
 
-**A — Sunucu yokken (şu anki V62.1):**
 - “Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu?” → **Hayır.**
-  Gerekçe: ilerleme, ödüller ve ayarlar yalnız telefonda; Android otomatik yedeği kullanıcının kendi Google hesabına gider (geliştiriciye gelmez); Google ile girişte e-posta adresi telefonda kalır; saat kontrolü isteği kişisel veri içermez.
+- Gerekçe (inceleme ekibi sorarsa):
+  - Ayarlar, sınıf, favoriler, ödüller ve Kütüphane keşifleri yalnız telefonda saklanır; geliştiriciye hiçbir veri gelmez.
+  - Android otomatik yedeği kullanıcının kendi Google hesabına gider (Google'ın “veri toplama” tanımına girmez: geliştirici erişemez).
+  - Google ile girişte seçilen e-posta adresi telefonda kalır, hiçbir yere gönderilmez.
+  - Saat kontrolü isteği (Android ağ saati / `google.com/generate_204`) ve Google Fonts yazı tipi isteği kişisel veri içermez.
+- Ayrıca: “Kullanıcılar verilerinin silinmesini isteyebilir mi” sorusu sorulursa → uygulama içi silme ve `hesap-silme.html` sayfası.
 
-**B — Sunucu kurulup adres uygulamaya gömülünce:**
-- Veri topluyor mu → **Evet**. Aktarımda şifreleniyor mu → **Evet** (HTTPS). Kullanıcı silme isteyebilir mi → **Evet**.
-- Toplanan veri türleri:
-  | Tür | Toplanıyor | Paylaşılıyor | İsteğe bağlı mı | Amaç |
-  |---|---|---|---|---|
-  | **Uygulama etkinliği › Uygulama etkileşimleri** (açılış günleri, oturum sayısı/süresi, bölüm sayıları, sınıf) | Evet | Hayır | Evet (Profilim'den kapatılabilir) | Analiz; Uygulama işlevleri (giriş serisini sunucu saatiyle doğrulama) |
-  | **Cihaz veya diğer kimlikler** (rastgele üretilmiş cihaz kimliği / hesap özeti) | Evet | Hayır | Evet | Analiz; Uygulama işlevleri |
-  | **Uygulama bilgileri ve performansı › Diğer** (kullanıcının gönderdiği içerik hata bildirimi metni) | Evet | Hayır | Evet | Uygulama işlevleri |
-- Ad, e-posta, konum, fotoğraf, kişiler, finans, sağlık: **toplanmıyor**.
-- (İleride sunucuda Google ile giriş/bulut kayıt açılırsa: “Kişisel bilgiler › E-posta adresi” ve “Kullanıcı kimlikleri” eklenmeli.)
+> İleride bir sunucu (V62.1'deki Render yapılandırması) yeniden açılırsa bu form güncellenmelidir: o durumda uygulama etkileşimleri, cihaz kimliği ve hata bildirimi metni “toplanıyor” olarak işaretlenir (V62.1 rehberinin 5-B bölümü, git geçmişinde).
 
 ## 6. Sürüm yükleme
 
 1. **Test › Kapalı test** › parça oluşturun › test kullanıcı listesini ekleyin.
 2. **Yeni sürüm oluştur** → ilk yüklemede **Play Uygulama İmzalama**'yı kabul edin (önerilen). Sizin anahtarınız “yükleme anahtarı” olur; Google uygulamayı kendi anahtarıyla imzalar.
-3. `apk/play/din-kulturu-v62.1.aab` dosyasını yükleyin. Sürüm adı: `62.1`. Sürüm notu örneği:
+3. `apk/play/din-kulturu-v62.2.aab` dosyasını yükleyin. Sürüm adı: `62.2`. Sürüm notu örneği:
    ```
-   İlk sürüm: 4–12. sınıf dersler, testler, oyunlar, sureler ve dualar; Altın Yolculuk koleksiyonu; gizlilik ayarları ve veri silme.
+   İlk sürüm: 4–12. sınıf dersler, testler, oyunlar, sureler ve dualar; Altın Yolculuk koleksiyonu; çevrimdışı, reklamsız, veri toplamaz.
    ```
 4. İncelemeye gönderin (ilk inceleme birkaç gün sürebilir). 14 gün + 12 test kullanıcısı tamamlanınca **Üretim** için başvurun.
 5. Sonraki her sürüm: yeni AAB (versionCode her seferinde büyür; derleme bunu `V31.VER`'den otomatik yapar) — **aynı yükleme anahtarıyla** imzalanmalı (anahtar depoda değil; yedeğini güvenli bir yerde iki kopya tutun).
