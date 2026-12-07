@@ -1,0 +1,495 @@
+{
+ "tarih": "2026-12-07T09:47:55.286Z",
+ "gecen": 33,
+ "toplam": 33,
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.3, index.html aynı; bütün veri/müzik/görsel/tema blokları (içerik metinleri dahil) V62.2 ile bayt bayt aynı; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok",
+   "ok": true,
+   "a": "{\"seed\":17,\"degisen\":[]}"
+  },
+  {
+   "ad": "K1 Avatarlarım → Sandıklarım: Sandıklarım seçili kalır, içerik sandık listesi, sekme şeritte görünür (şerit başa dönmez)",
+   "ok": true,
+   "a": "{\"sk\":\"sandik\",\"secili\":\"Sandıklarım\",\"icerik\":\"sandik\",\"sl\":462,\"gorunur\":true,\"sekmeler\":1,\"on\":1}"
+  },
+  {
+   "ad": "K2 yedi sekmenin her biri: dokununca o sekme seçili, doğru içerik, sekme şeritte görünür",
+   "ok": true,
+   "a": "[{\"k\":\"avatar\",\"ok\":true,\"ic\":\"avatar\",\"g\":true},{\"k\":\"cerceve\",\"ok\":true,\"ic\":\"cerceve\",\"g\":true},{\"k\":\"rozet\",\"ok\":true,\"ic\":\"rozet\",\"g\":true},{\"k\":\"palet\",\"ok\":true,\"ic\":\"palet\",\"g\":true},{\"k\":\"isimlik\",\"ok\":true,\"ic\":\"isimlik\",\"g\":true},{\"k\":\"unvan\",\"ok\":true,\"ic\":\"unvan\",\"g\":true},{\"k\":\"sandik\",\"ok\":true,\"ic\":\"sandik\",\"g\":true}]"
+  },
+  {
+   "ad": "K3 içerik yenilenirken (draw, koleksiyon yenileme, tema uygulama, sayfanın yeniden açılması) Sandıklarım açık kalır ve şerit konumu korunur",
+   "ok": true,
+   "a": "{\"sl0\":462,\"draw\":{\"sk\":\"sandik\",\"secili\":\"Sandıklarım\",\"icerik\":\"sandik\",\"sl\":462,\"gorunur\":true,\"sekmeler\":1,\"on\":1},\"yenile\":{\"sk\":\"sandik\",\"secili\":\"Sandıklarım\",\"icerik\":\"sandik\",\"sl\":462,\"gorunur\":true,\"sekmeler\":1,\"on\":1},\"tema\":{\"sk\":\"sandik\",\"secili\":\"Sandıklarım\",\"icerik\":\"sandik\",\"sl\":462,\"gorunur\":true,\"sekmeler\":1,\"on\":1},\"yenidenAcilis\":{\"sk\":\"sandik\",\"secili\":\"Sandıklarım\",\"icerik\":\"sandik\",\"sl\":462,\"gorunur\":true,\"sekmeler\":1,\"on\":1}}"
+  },
+  {
+   "ad": "K4 ödül kazanımından, avatar seçiminden ve palet değişiminden sonra açık sekme değişmez (Sandıklarım / Avatarlarım / Renk koleksiyonum kalır)",
+   "ok": true,
+   "a": "{\"odul\":{\"rozet\":\"istikrar\",\"sk\":\"sandik\",\"secili\":\"Sandıklarım\",\"icerik\":true},\"avatar\":{\"av\":\"kalem\",\"secildi\":true,\"sk\":\"avatar\",\"secili\":\"Avatarlarım\",\"icerik\":true,\"sl\":0},\"palet\":{\"sk\":\"palet\",\"secili\":\"Renk koleksiyonum\"}}"
+  },
+  {
+   "ad": "K5 koleksiyon sekmeleri yatay kaydırılır (şerit taşar ve kaydırılabilir), sayfa yatay kaymaz",
+   "ok": true,
+   "a": "{\"ox\":\"auto\",\"sw\":786,\"cw\":324,\"sayfa\":true}"
+  },
+  {
+   "ad": "E1 Elmas ana sayfada Öğren, Pekiştir, Kendini Dene doğrudan görünür; diğer bölümler duruyor; ders girişi ikilenmedi; yatay taşma yok",
+   "ok": true,
+   "a": "{\"view\":\"home\",\"k\":[{\"k\":\"ogren\",\"b\":\"Öğren\",\"on\":\"go('classes')\",\"g\":true},{\"k\":\"pek\",\"b\":\"Pekiştir\",\"on\":\"go('pek')\",\"g\":true},{\"k\":\"dene\",\"b\":\"Kendini Dene\",\"on\":\"go('dene')\",\"g\":true}],\"dersCift\":[],\"pek\":1,\"dene\":1,\"bolum\":{\"dv54\":1,\"ay61\":1,\"m47\":1,\"h46\":1,\"ara\":2,\"hero\":0,\"kesif\":0,\"oyun\":1},\"tasma\":false}"
+  },
+  {
+   "ad": "E3 Elmas: Öğren → classes (eski Derslerim kartının hedefi: sınıf ve konular), Pekiştir → pek (kartlar, karışanlar, kodlama, tablolar), Kendini Dene → dene (mini test, karma/ünite testi, yanlışlarım); mod değişmez",
+   "ok": true,
+   "a": "[{\"k\":\"ogren\",\"view\":\"classes\",\"altin\":false,\"mod\":\"elmas\",\"liste\":[\"5. sınıf\"]},{\"k\":\"pek\",\"view\":\"pek\",\"altin\":false,\"mod\":\"elmas\",\"liste\":[\"Bilgi Kartları\",\"Karışanlar\",\"Kodlama\",\"Hikâyeler\",\"Tablolar\",\"Tekrar Planım\",\"Kart durumum\",\"0\"]},{\"k\":\"dene\",\"view\":\"dene\",\"altin\":false,\"mod\":\"elmas\",\"liste\":[\"Mini Test\",\"Karma Test\",\"Yanlışlarım\",\"Sınav Rehberi\"]}]"
+  },
+  {
+   "ad": "E4 Elmas: Pekiştir › Bilgi Kartları sınıf/konu seçim ekranına gider",
+   "ok": true,
+   "a": "{\"view\":\"cards\",\"sel\":1}"
+  },
+  {
+   "ad": "E2 Altın ana sayfada Öğren, Pekiştir, Kendini Dene doğrudan görünür; diğer bölümler duruyor; ders girişi ikilenmedi; yatay taşma yok",
+   "ok": true,
+   "a": "{\"view\":\"pdunya\",\"k\":[{\"k\":\"ogren\",\"b\":\"Öğren\",\"on\":\"go('psinif',{pg:5})\",\"g\":true},{\"k\":\"pek\",\"b\":\"Pekiştir\",\"on\":\"go('pek')\",\"g\":true},{\"k\":\"dene\",\"b\":\"Kendini Dene\",\"on\":\"go('dene')\",\"g\":true}],\"dersCift\":[],\"pek\":1,\"dene\":1,\"bolum\":{\"dv54\":0,\"ay61\":1,\"m47\":0,\"h46\":0,\"ara\":1,\"hero\":1,\"kesif\":1,\"oyun\":1},\"tasma\":false}"
+  },
+  {
+   "ad": "E3 Altın: Öğren → psinif (eski Derslerim kartının hedefi: sınıf ve konular), Pekiştir → pek (kartlar, karışanlar, kodlama, tablolar), Kendini Dene → dene (mini test, karma/ünite testi, yanlışlarım); mod değişmez",
+   "ok": true,
+   "a": "[{\"k\":\"ogren\",\"view\":\"psinif\",\"altin\":true,\"mod\":\"altin\",\"pg\":5,\"liste\":[\"Din Kültürü\",\"5\",\"Nerede Kaldım?\",\"Üniteler\",\"ALLAH İNANCI\",\"NAMAZ\",\"KUR’AN-I KERİM\",\"PEYGAMBER KISSALARI\"]},{\"k\":\"pek\",\"view\":\"pek\",\"altin\":true,\"mod\":\"altin\",\"pg\":5,\"liste\":[\"Bilgi Kartları\",\"Karışanlar\",\"Kodlama\",\"Hikâyeler\",\"Tablolar\",\"Tekrar Planım\",\"Kart durumum\",\"0\"]},{\"k\":\"dene\",\"view\":\"dene\",\"altin\":true,\"mod\":\"altin\",\"pg\":5,\"liste\":[\"Mini Test\",\"Karma Test\",\"Yanlışlarım\",\"Sınav Rehberi\"]}]"
+  },
+  {
+   "ad": "E4 Altın: Pekiştir › Bilgi Kartları sınıf/konu seçim ekranına gider",
+   "ok": true,
+   "a": "{\"view\":\"cards\",\"sel\":1}"
+  },
+  {
+   "ad": "A1 Altın anlatım (gündüz ve gece, Altın Mihrap ve diğer temalar): gövde 16–18 px, satır yüksekliği 1,6–1,8; sol ve sağ boşluk eşit ve ≥ 14 px; satır ≤ ~75 karakter; temalı görünümde metin kenara yapışmıyor",
+   "ok": true,
+   "a": "[{\"ad\":\"gunduz\",\"fs\":\"17px\",\"lh\":\"1.72\",\"sol\":21,\"sag\":21,\"kar\":39},{\"ad\":\"gece\",\"fs\":\"17px\",\"lh\":\"1.72\",\"sol\":21,\"sag\":21,\"kar\":39},{\"ad\":\"gunduz-kumtasi\",\"fs\":\"17px\",\"lh\":\"1.72\",\"sol\":21,\"sag\":21,\"kar\":39},{\"ad\":\"gece-lacivert\",\"fs\":\"17px\",\"lh\":\"1.72\",\"sol\":21,\"sag\":21,\"kar\":39}]"
+  },
+  {
+   "ad": "A2 Önemli kavram kutusu sade: 3 px sol vurgu + 1 px kenar + 14 px köşe; kutu başlığı gövdeden ayrık ama büyük değil (≤ 17 px); başlık hiyerarşisi (h3 > gövde)",
+   "ok": true,
+   "a": "[{\"ad\":\"gunduz\",\"k\":{\"bg\":\"color(srgb 0.96349 0.933725 0.880235)\",\"bl\":\"3px rgb(122, 80, 18)\",\"b\":\"1px\",\"r\":\"14px\",\"pad\":\"17px\",\"h3\":\"16.8px\"},\"h3\":\"18.88px/700\"},{\"ad\":\"gece\",\"k\":{\"bg\":\"color(srgb 0.186824 0.146667 0.0927451)\",\"bl\":\"3px rgb(226, 183, 101)\",\"b\":\"1px\",\"r\":\"14px\",\"pad\":\"17px\",\"h3\":\"16.8px\"},\"h3\":\"18.88px/700\"},{\"ad\":\"gunduz-kumtasi\",\"k\":{\"bg\":\"color(srgb 0.96349 0.933725 0.880235)\",\"bl\":\"3px rgb(122, 80, 18)\",\"b\":\"1px\",\"r\":\"14px\",\"pad\":\"17px\",\"h3\":\"16.8px\"},\"h3\":\"18.88px/700\"},{\"ad\":\"gece-lacivert\",\"k\":{\"bg\":\"color(srgb 0.11902 0.150235 0.196235)\",\"bl\":\"3px rgb(226, 183, 101)\",\"b\":\"1px\",\"r\":\"14px\",\"pad\":\"17px\",\"h3\":\"16.8px\"},\"h3\":\"18.88px/700\"}]"
+  },
+  {
+   "ad": "A3 anlatım bölmesinde hiçbir öğe bölmeden taşmıyor (dört görünüm)",
+   "ok": true,
+   "a": "[{\"ad\":\"gunduz\",\"tasan\":[]},{\"ad\":\"gece\",\"tasan\":[]},{\"ad\":\"gunduz-kumtasi\",\"tasan\":[]},{\"ad\":\"gece-lacivert\",\"tasan\":[]}]"
+  },
+  {
+   "ad": "A4 320/360/390/412/768 px genişlikte dört konuda (bütün kutu türleri: kavram, örnek, günlük hayat, düşün, açıklama, neden, bağlantı, alıntı, şema) taşma yok, kenar boşlukları eşit",
+   "ok": true,
+   "a": "[{\"w\":320,\"t\":\"TPC18-4-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":16,\"sag\":16,\"fs\":\"16px\",\"kar\":34},{\"w\":320,\"t\":\"TPC-5-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":16,\"sag\":16,\"fs\":\"16px\",\"kar\":34},{\"w\":320,\"t\":\"TPC-5-2-05\",\"tasan\":[],\"sayfa\":false,\"sol\":16,\"sag\":16,\"fs\":\"16px\",\"kar\":34},{\"w\":320,\"t\":\"TPC-5-1-04\",\"tasan\":[],\"sayfa\":false,\"sol\":16,\"sag\":16,\"fs\":\"16px\",\"kar\":34},{\"w\":360,\"t\":\"TPC18-4-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":35},{\"w\":360,\"t\":\"TPC-5-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":35},{\"w\":360,\"t\":\"TPC-5-2-05\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":35},{\"w\":360,\"t\":\"TPC-5-1-04\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":35},{\"w\":390,\"t\":\"TPC18-4-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":39},{\"w\":390,\"t\":\"TPC-5-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":39},{\"w\":390,\"t\":\"TPC-5-2-05\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":39},{\"w\":390,\"t\":\"TPC-5-1-04\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":39},{\"w\":412,\"t\":\"TPC18-4-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":41},{\"w\":412,\"t\":\"TPC-5-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":41},{\"w\":412,\"t\":\"TPC-5-2-05\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":41},{\"w\":412,\"t\":\"TPC-5-1-04\",\"tasan\":[],\"sayfa\":false,\"sol\":21,\"sag\":21,\"fs\":\"17px\",\"kar\":41},{\"w\":768,\"t\":\"TPC18-4-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":64,\"sag\":64,\"fs\":\"17.44px\",\"kar\":70},{\"w\":768,\"t\":\"TPC-5-1-01\",\"tasan\":[],\"sayfa\":false,\"sol\":64,\"sag\":64,\"fs\":\"17.44px\",\"kar\":70},{\"w\":768,\"t\":\"TPC-5-2-05\",\"tasan\":[],\"sayfa\":false,\"sol\":64,\"sag\":64,\"fs\":\"17.44px\",\"kar\":70},{\"w\":768,\"t\":\"TPC-5-1-04\",\"tasan\":[],\"sayfa\":false,\"sol\":64,\"sag\":64,\"fs\":\"17.44px\",\"kar\":70}]"
+  },
+  {
+   "ad": "A5 Elmas konu anlatımı, Öğretmen paneli ve Elmas Profilim başlığı V62.2 ile aynı (hesaplanmış stiller birebir)",
+   "ok": true,
+   "a": "{\"Elmas konu anlatımı\":{\"n\":35,\"ayni\":true,\"fark\":[]},\"Öğretmen paneli\":{\"n\":24,\"ayni\":true,\"fark\":[]},\"Elmas Profilim\":{\"n\":40,\"ayni\":true,\"fark\":[]}}"
+  },
+  {
+   "ad": "S1 Altın aramada “Abdest”: konu, kavram, soru ve kart sonuçları çıkar (kategoriler aynen)",
+   "ok": true,
+   "a": "[{\"c\":\"topics\",\"t\":\"İslam Dini ve Temizlik\"},{\"c\":\"topics\",\"t\":\"Namaza Hazırlık: Şartlar\"},{\"c\":\"concepts\",\"t\":\"abdest\"},{\"c\":\"questions\",\"t\":\"Abdestle ilgili hangisi yanlıştır?\"},{\"c\":\"questions\",\"t\":\"Abdestte organların doğru sırası hangisidir?\"},{\"c\":\"questions\",\"t\":\"Abdesti bozulan biri neden yeniden abdest almalıdır?\"},{\"c\":\"questions\",\"t\":\"Namaz kılacak kişi neden önce abdest alır?\"},{\"c\":\"flashcards\",\"t\":\"Abdest ne zaman alınır?\"},{\"c\":\"flashcards\",\"t\":\"Abdestin farzları nelerdir?\"},{\"c\":\"flashcards\",\"t\":\"Abdestte baş nasıl temizlenir?\"},{\"c\":\"flashcards\",\"t\":\"Abdestte önce hangi organ yıkanır?\"}]"
+  },
+  {
+   "ad": "S2 konu sonucuna dokununca “İslam Dini ve Temizlik” anlatımı açılır (Altın kalır)",
+   "ok": true,
+   "a": "{\"view\":\"pders\",\"pt\":\"TPC18-4-5-01\",\"ptab\":\"anlat\",\"m\":\"abdest\",\"gorunur\":true,\"top\":507,\"oncekiEslesme\":0,\"toplamEslesme\":3,\"kaydirma\":913,\"mod\":\"altin\"}"
+  },
+  {
+   "ad": "S3 sayfa “abdest” kelimesinin geçtiği ilk yere kaydırılır; kelime ekranın ortasında görünür ve vurgulanır",
+   "ok": true,
+   "a": "{\"view\":\"pders\",\"pt\":\"TPC18-4-5-01\",\"ptab\":\"anlat\",\"m\":\"abdest\",\"gorunur\":true,\"top\":507,\"oncekiEslesme\":0,\"toplamEslesme\":3,\"kaydirma\":913,\"mod\":\"altin\"}"
+  },
+  {
+   "ad": "S3b vurgu ~4 sn içinde söner ve kaldırılır (metin değişmez)",
+   "ok": true,
+   "a": "{\"mark\":0,\"metin\":1862}"
+  },
+  {
+   "ad": "S4b kavram penceresinden konuya geçtikten sonra geri tuşu bir önceki ekrana döner (artık pencere kaydı kalmaz)",
+   "ok": true,
+   "a": "{\"once\":{\"view\":\"pders\",\"pt\":\"TPC-5-2-02\",\"v30\":3},\"sonra\":{\"view\":\"pders\",\"pt\":\"TPC18-4-5-01\",\"ov\":0,\"durum\":{\"v30\":2}},\"konuda\":\"{\\\"v30\\\":4}\"}"
+  },
+  {
+   "ad": "S4 birden çok eşleşme: arama kutusu sorguyu korur; “Namaza Hazırlık: Şartlar” sonucu kendi konusunda, kavram penceresindeki “İlgili konuyu aç” kavramın anlatımda geçtiği konuda “abdest”e gider; konunun üstünde açık pencere kalmaz",
+   "ok": true,
+   "a": "{\"q0\":\"Abdest\",\"s4a\":{\"pt\":\"TPC-5-2-02\",\"m\":\"abdest\",\"gorunur\":true},\"s4b\":{\"pt\":\"TPC-5-2-02\",\"m\":\"abdest\",\"gorunur\":true,\"ov\":0,\"st\":0,\"durum\":\"{\\\"v30\\\":4}\"}}"
+  },
+  {
+   "ad": "S5 soru sonucu eskisi gibi konunun test sekmesini açar (kelime vurgusu yalnız konu/kavram sonuçlarında)",
+   "ok": true,
+   "a": "{\"view\":\"pders\",\"ptab\":\"test\",\"mark\":0}"
+  },
+  {
+   "ad": "S6 klavye açıkken pencere görünür alana sığar, arama kutusu ve sonuçlar klavyenin arkasında kalmaz, son sonuca kaydırılabilir; klavye kapanınca pencere eski boyuna döner",
+   "ok": true,
+   "a": "{\"s6\":{\"vh\":470,\"kb\":true,\"sheetUst\":56,\"sheetAlt\":470,\"girdi\":\"135-187\",\"ilkSonuc\":\"282-347\",\"kaydirilabilir\":true,\"menu\":0},\"s6b\":{\"sonSonucAlt\":402,\"vh\":470,\"girdiSabit\":135},\"s6c\":{\"sheetAlt\":915,\"vh\":915,\"yukseklik\":805}}"
+  },
+  {
+   "ad": "S7 arama penceresi kapanınca aynı sınıf ekranı (4. sınıf) açık kalır; geri tuşu bir önceki ekrana gider",
+   "ok": true,
+   "a": "{\"s7\":{\"view\":\"psinif\",\"pg\":4,\"ov\":0,\"mod\":\"altin\"},\"s7b\":{\"view\":\"pders\"}}"
+  },
+  {
+   "ad": "S8 Altın aramada yazarken 50 ms üstü uzun görev V62.2’den fazla değil ve en uzunu 120 ms altında (4× yavaş işlemci)",
+   "ok": true,
+   "a": "{\"V62.2\":{\"uzunGorev\":[225],\"enUzun\":225,\"yazTus\":[21,12,12,11],\"turDegis\":10},\"V62.3\":{\"uzunGorev\":[],\"enUzun\":0,\"yazTus\":[20,11,12,11],\"turDegis\":3}}"
+  },
+  {
+   "ad": "N1 Altın (Koridor · Sınıfım · Oyunlar · Profilim): 320/360/390/412/600 px'te dört sütun eşit (her biri iç genişliğin %25'i ±1,2), simge ve yazı ortada, Profilim'in sağında boşluk yok (sol = sağ), her ekranda tek seçili sekme",
+   "ok": true,
+   "a": "[{\"w\":320,\"ek\":[{\"v\":\"psinif\",\"n\":4,\"oran\":[24.5,24.5,24.5,24.5],\"sol\":6,\"sag\":6,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"pek\",\"n\":4,\"oran\":[24.5,24.5,24.5,24.5],\"sol\":6,\"sag\":6,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[24.5,24.5,24.5,24.5],\"sol\":6,\"sag\":6,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":360,\"ek\":[{\"v\":\"psinif\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":6,\"sag\":6,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"pek\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":6,\"sag\":6,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":6,\"sag\":6,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":390,\"ek\":[{\"v\":\"psinif\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":7,\"sag\":7,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"pek\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":7,\"sag\":7,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":7,\"sag\":7,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":412,\"ek\":[{\"v\":\"psinif\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":7,\"sag\":7,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"pek\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":7,\"sag\":7,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[24.6,24.6,24.6,24.6],\"sol\":7,\"sag\":7,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":600,\"ek\":[{\"v\":\"psinif\",\"n\":4,\"oran\":[24.7,24.7,24.7,24.7],\"sol\":7,\"sag\":7,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"pek\",\"n\":4,\"oran\":[24.7,24.7,24.7,24.7],\"sol\":7,\"sag\":7,\"on\":[\"Sınıfım\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[24.7,24.7,24.7,24.7],\"sol\":7,\"sag\":7,\"on\":[\"Profilim\"],\"ortaMax\":0}]}]"
+  },
+  {
+   "ad": "N2 Elmas (Ana sayfa · Derslerim · Oyunlar · Profilim): 320/360/390/412/600 px'te dört sütun eşit (her biri iç genişliğin %25'i ±1,2), simge ve yazı ortada, Profilim'in sağında boşluk yok (sol = sağ), her ekranda tek seçili sekme",
+   "ok": true,
+   "a": "[{\"w\":320,\"ek\":[{\"v\":\"home\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Ana sayfa\"],\"ortaMax\":0},{\"v\":\"dene\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Derslerim\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":360,\"ek\":[{\"v\":\"home\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Ana sayfa\"],\"ortaMax\":0},{\"v\":\"dene\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Derslerim\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":390,\"ek\":[{\"v\":\"home\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Ana sayfa\"],\"ortaMax\":0},{\"v\":\"dene\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Derslerim\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":412,\"ek\":[{\"v\":\"home\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Ana sayfa\"],\"ortaMax\":0},{\"v\":\"dene\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Derslerim\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Profilim\"],\"ortaMax\":0}]},{\"w\":600,\"ek\":[{\"v\":\"home\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Ana sayfa\"],\"ortaMax\":0},{\"v\":\"dene\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Derslerim\"],\"ortaMax\":0},{\"v\":\"profil46\",\"n\":4,\"oran\":[25,25,25,25],\"sol\":6,\"sag\":6,\"on\":[\"Profilim\"],\"ortaMax\":0}]}]"
+  },
+  {
+   "ad": "N3 alt menü Android güvenli alanını kullanıyor (alt boşluk env(safe-area-inset-bottom) ile; menü ekranın altında içerikten ayrık)",
+   "ok": true,
+   "a": "[[\"6px alt=10\",\"6px alt=10\",\"6px alt=10\"],[\"5px alt=8\",\"5px alt=8\",\"5px alt=8\"]]"
+  },
+  {
+   "ad": "N4 sayfa sonuna kaydırınca son öğe alt menünün üstünde kalır (menü içeriği örtmüyor)",
+   "ok": true,
+   "a": "[{\"v\":\"pek\",\"sonAlt\":694,\"menuUst\":724,\"ok\":true},{\"v\":\"home\",\"sonAlt\":686,\"menuUst\":742,\"ok\":true},{\"v\":\"profil46\",\"sonAlt\":679,\"menuUst\":724,\"ok\":true},{\"v\":\"profil46\",\"sonAlt\":679,\"menuUst\":742,\"ok\":true}]"
+  },
+  {
+   "ad": "G1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "G2 dış adrese veri isteği yok (sunucusuz; tek dış istek Google Fonts yazı tipi dosyası — V62.2’de de vardı, kullanıcı verisi taşımaz)",
+   "ok": true,
+   "a": "{\"veri\":[],\"yazitipi\":53}"
+  }
+ ],
+ "karsilastirma": [
+  {
+   "ad": "K1 Avatarlarım → Sandıklarım: seçili sekme şeritte görünür mü / şerit kaydırma",
+   "once": {
+    "sk": "sandik",
+    "secili": "Sandıklarım",
+    "icerik": "sandik",
+    "sl": 0,
+    "gorunur": false,
+    "sekmeler": 1,
+    "on": 1
+   },
+   "sonra": {
+    "sk": "sandik",
+    "secili": "Sandıklarım",
+    "icerik": "sandik",
+    "sl": 462,
+    "gorunur": true,
+    "sekmeler": 1,
+    "on": 1
+   },
+   "ref": 1
+  },
+  {
+   "ad": "E Elmas ana sayfa üçlü kart",
+   "once": [],
+   "sonra": [
+    "Öğren",
+    "Pekiştir",
+    "Kendini Dene"
+   ]
+  },
+  {
+   "ad": "E Altın ana sayfa üçlü kart",
+   "once": [],
+   "sonra": [
+    "Öğren",
+    "Pekiştir",
+    "Kendini Dene"
+   ]
+  },
+  {
+   "ad": "A anlatım gunduz",
+   "once": {
+    "fs": "17.12px",
+    "lh": "1.80",
+    "sol": 14,
+    "sag": 14,
+    "kavram": "5px rgb(184, 135, 63)",
+    "tasan": 0
+   },
+   "sonra": {
+    "fs": "17px",
+    "lh": "1.72",
+    "sol": 21,
+    "sag": 21,
+    "kavram": "3px rgb(122, 80, 18)",
+    "tasan": 0
+   }
+  },
+  {
+   "ad": "A anlatım gece",
+   "once": {
+    "fs": "17.12px",
+    "lh": "1.80",
+    "sol": 14,
+    "sag": 14,
+    "kavram": "5px rgb(226, 183, 101)",
+    "tasan": 0
+   },
+   "sonra": {
+    "fs": "17px",
+    "lh": "1.72",
+    "sol": 21,
+    "sag": 21,
+    "kavram": "3px rgb(226, 183, 101)",
+    "tasan": 0
+   }
+  },
+  {
+   "ad": "A anlatım gunduz-kumtasi",
+   "once": {
+    "fs": "17.12px",
+    "lh": "1.80",
+    "sol": 14,
+    "sag": 14,
+    "kavram": "4px rgb(194, 127, 89)",
+    "tasan": 0
+   },
+   "sonra": {
+    "fs": "17px",
+    "lh": "1.72",
+    "sol": 21,
+    "sag": 21,
+    "kavram": "3px rgb(122, 80, 18)",
+    "tasan": 0
+   }
+  },
+  {
+   "ad": "A anlatım gece-lacivert",
+   "once": {
+    "fs": "17.12px",
+    "lh": "1.80",
+    "sol": 14,
+    "sag": 14,
+    "kavram": "4px rgb(226, 183, 101)",
+    "tasan": 0
+   },
+   "sonra": {
+    "fs": "17px",
+    "lh": "1.72",
+    "sol": 21,
+    "sag": 21,
+    "kavram": "3px rgb(226, 183, 101)",
+    "tasan": 0
+   }
+  },
+  {
+   "ad": "S8 arama (4× yavaş işlemci): yazarken uzun görevler (ms)",
+   "once": {
+    "uzunGorev": [
+     225
+    ],
+    "enUzun": 225,
+    "yazTus": [
+     21,
+     12,
+     12,
+     11
+    ],
+    "turDegis": 10
+   },
+   "sonra": {
+    "uzunGorev": [],
+    "enUzun": 0,
+    "yazTus": [
+     20,
+     11,
+     12,
+     11
+    ],
+    "turDegis": 3
+   }
+  },
+  {
+   "ad": "N Altın (Koridor · Sınıfım · Oyunlar · Profilim) 390 px sütun genişlikleri / sol-sağ boşluk / seçili",
+   "once": [
+    {
+     "v": "psinif",
+     "w": [
+      69.6,
+      69.6,
+      69.6,
+      69.6
+     ],
+     "sol": 7,
+     "sag": 78.6,
+     "secili": [
+      "Sınıfım"
+     ]
+    },
+    {
+     "v": "pek",
+     "w": [
+      69.6,
+      69.6,
+      69.6,
+      69.6
+     ],
+     "sol": 7,
+     "sag": 78.6,
+     "secili": []
+    },
+    {
+     "v": "profil46",
+     "w": [
+      69.6,
+      69.6,
+      69.6,
+      69.6
+     ],
+     "sol": 7,
+     "sag": 78.6,
+     "secili": [
+      "Profilim"
+     ]
+    }
+   ],
+   "sonra": [
+    {
+     "v": "psinif",
+     "w": [
+      87.5,
+      87.5,
+      87.5,
+      87.5
+     ],
+     "sol": 7,
+     "sag": 7,
+     "secili": [
+      "Sınıfım"
+     ]
+    },
+    {
+     "v": "pek",
+     "w": [
+      87.5,
+      87.5,
+      87.5,
+      87.5
+     ],
+     "sol": 7,
+     "sag": 7,
+     "secili": [
+      "Sınıfım"
+     ]
+    },
+    {
+     "v": "profil46",
+     "w": [
+      87.5,
+      87.5,
+      87.5,
+      87.5
+     ],
+     "sol": 7,
+     "sag": 7,
+     "secili": [
+      "Profilim"
+     ]
+    }
+   ]
+  },
+  {
+   "ad": "N Elmas (Ana sayfa · Derslerim · Oyunlar · Profilim) 390 px sütun genişlikleri / sol-sağ boşluk / seçili",
+   "once": [
+    {
+     "v": "home",
+     "w": [
+      88.5,
+      88.5,
+      88.5,
+      88.5
+     ],
+     "sol": 6,
+     "sag": 6,
+     "secili": [
+      "Ana sayfa"
+     ]
+    },
+    {
+     "v": "dene",
+     "w": [
+      88.5,
+      88.5,
+      88.5,
+      88.5
+     ],
+     "sol": 6,
+     "sag": 6,
+     "secili": []
+    },
+    {
+     "v": "profil46",
+     "w": [
+      88.5,
+      88.5,
+      88.5,
+      88.5
+     ],
+     "sol": 6,
+     "sag": 6,
+     "secili": [
+      "Profilim"
+     ]
+    }
+   ],
+   "sonra": [
+    {
+     "v": "home",
+     "w": [
+      88.5,
+      88.5,
+      88.5,
+      88.5
+     ],
+     "sol": 6,
+     "sag": 6,
+     "secili": [
+      "Ana sayfa"
+     ]
+    },
+    {
+     "v": "dene",
+     "w": [
+      88.5,
+      88.5,
+      88.5,
+      88.5
+     ],
+     "sol": 6,
+     "sag": 6,
+     "secili": [
+      "Derslerim"
+     ]
+    },
+    {
+     "v": "profil46",
+     "w": [
+      88.5,
+      88.5,
+      88.5,
+      88.5
+     ],
+     "sol": 6,
+     "sag": 6,
+     "secili": [
+      "Profilim"
+     ]
+    }
+   ]
+  }
+ ]
+}

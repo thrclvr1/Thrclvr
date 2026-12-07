@@ -1,0 +1,91 @@
+/* ===== V62.3 ===== */
+/* --- 1. Altın konu anlatımı: okuma düzeni (yalnız Altın ders bölmesi #tb; Elmas ve Öğretmen paneli etkilenmez) ---
+   Önek #tb kimliği taşır: tema/palet tablolarının (data-tema54a) .p39-read/.p39-blk kurallarından her zaman daha belirgin.
+   Renkler bölmenin --p-* değişkenlerinden: gündüz krem kâğıt (V43), gece koyu yüzey (V58 .gc58); bütün tema ve paletlerde çalışır. */
+body[data-prem39] .p39-ders #tb.p39-pane{padding:22px 20px 26px;border-radius:20px;border:1px solid color-mix(in srgb,var(--p-line) 75%,transparent);box-shadow:0 1px 2px rgba(40,25,5,.06),0 10px 28px -20px rgba(40,25,5,.35)}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-read{max-width:38rem;margin:0 auto;padding:0;background:transparent;box-shadow:none;border:0;border-radius:0;color:var(--p-ink);font-family:Literata,Georgia,"Times New Roman",serif;font-size:1.0625rem;line-height:1.72;font-weight:400;letter-spacing:.002em;overflow-wrap:break-word;text-wrap:pretty}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk{--a623:var(--p-gold);margin:0 0 1.55em;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:inherit;font-size:inherit;line-height:inherit}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk:last-child{margin-bottom:0}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk h3{margin:0 0 .45em;font:700 1.18rem/1.34 Literata,Georgia,serif;letter-spacing:-.005em;color:var(--p-ink)}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk p{margin:0 0 .85em;font:inherit;line-height:inherit;color:inherit}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk p:last-child{margin-bottom:0}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk :is(ol,ul){margin:0 0 .85em;padding-left:1.35em}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk li{margin:.3em 0}
+body[data-prem39] .p39-ders #tb.p39-pane .blk-lab{display:block;margin:0 0 .5em;font:700 .68rem/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--a623) 88%,var(--p-ink))}
+/* bilgi kutuları: tek dil — ince kenar + 3 px sol vurgu + çok hafif renkli zemin; başlık gövdeden ayrık ama büyük değil */
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk:is(.k-kavram,.k-ornek,.k-gunluk,.k-dusun,.k-neden,.k-baglanti){margin:1.45em 0 1.6em;padding:14px 16px 15px 17px;border-radius:14px;background:color-mix(in srgb,var(--a623) 7%,var(--p-card));border:1px solid color-mix(in srgb,var(--a623) 24%,transparent);border-left:3px solid var(--a623)}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk:is(.k-kavram,.k-ornek,.k-gunluk,.k-dusun,.k-neden,.k-baglanti):first-child{margin-top:0}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk:is(.k-kavram,.k-ornek,.k-gunluk,.k-dusun,.k-neden,.k-baglanti) h3{font-size:1.05rem;margin-bottom:.35em}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk:is(.k-kavram,.k-ornek,.k-gunluk,.k-dusun,.k-neden,.k-baglanti) p{font-size:1rem;line-height:1.66}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk.k-ornek{--a623:#4C7656}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk.k-gunluk{--a623:#466A8C}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk.k-dusun{--a623:#765684}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk.k-neden{--a623:#8A5634}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-blk.k-baglanti{--a623:color-mix(in srgb,var(--p-mut) 80%,var(--p-gold))}
+html[data-pt43="gece"] body[data-prem39] .p39-ders #tb.p39-pane.gc58 .p39-blk.k-ornek{--a623:#94C3A0}
+html[data-pt43="gece"] body[data-prem39] .p39-ders #tb.p39-pane.gc58 .p39-blk.k-gunluk{--a623:#93B4D6}
+html[data-pt43="gece"] body[data-prem39] .p39-ders #tb.p39-pane.gc58 .p39-blk.k-dusun{--a623:#C3A5D2}
+html[data-pt43="gece"] body[data-prem39] .p39-ders #tb.p39-pane.gc58 .p39-blk.k-neden{--a623:#DDA884}
+html[data-pt43="gece"] body[data-prem39] .p39-ders #tb.p39-pane.gc58 .p39-blk:is(.k-kavram,.k-ornek,.k-gunluk,.k-dusun,.k-neden,.k-baglanti){background:color-mix(in srgb,var(--a623) 9%,var(--p-card));border-color:color-mix(in srgb,var(--a623) 26%,transparent);border-left-color:var(--a623)}
+html[data-pt43="gece"] body[data-prem39] .p39-ders #tb.p39-pane.gc58{box-shadow:0 10px 28px -20px rgba(0,0,0,.6)}
+/* âyet / hadis alıntıları */
+body[data-prem39] .p39-ders #tb.p39-pane .p39-q{quotes:none;font-style:italic;color:color-mix(in srgb,var(--p-gold) 40%,var(--p-ink));background:none;padding:0;border-radius:0}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-q.b{display:block;margin:1.1em 0;padding:13px 16px 14px 17px;border-radius:14px;border:1px solid color-mix(in srgb,var(--p-gold) 24%,transparent);border-left:3px solid var(--p-gold);background:color-mix(in srgb,var(--p-gold) 6%,var(--p-card));font:italic 1.04rem/1.7 Literata,Georgia,serif;color:var(--p-ink)}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-q cite{font:normal .8rem/1.4 var(--sans,system-ui,sans-serif);color:var(--p-mut);letter-spacing:.01em}
+/* konu şeması ve önemli kavramlar */
+body[data-prem39] .p39-ders #tb.p39-pane :is(.p39-sema,.p39-kv){max-width:38rem;margin:1.7em auto 0;padding:14px 16px 15px;border-radius:14px;background:color-mix(in srgb,var(--p-ink) 4%,var(--p-card));border:1px solid color-mix(in srgb,var(--p-line) 85%,transparent);box-shadow:none}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-kv{margin-top:12px}
+body[data-prem39] .p39-ders #tb.p39-pane :is(.p39-sema figcaption,.p39-kv h4){display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0 0 10px;font:700 .8rem/1.3 var(--sans,system-ui,sans-serif);letter-spacing:.03em;color:color-mix(in srgb,var(--p-gold) 88%,var(--p-ink))}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-sema small{flex-basis:100%;font:400 .74rem/1.3 var(--sans,system-ui,sans-serif);letter-spacing:0;color:var(--p-mut)}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-sema p{gap:6px 8px;margin:4px 0}
+body[data-prem39] .p39-ders #tb.p39-pane :is(.p39-sema span,.p39-kv span){padding:5px 11px;border-radius:999px;background:var(--p-card);border:1px solid color-mix(in srgb,var(--p-line) 75%,transparent);color:var(--p-ink);font:500 .88rem/1.3 var(--sans,system-ui,sans-serif)}
+body[data-prem39] .p39-ders #tb.p39-pane .p39-sema i{color:var(--p-gold)}
+@media (min-width:700px){body[data-prem39] .p39-ders #tb.p39-pane{padding:30px 32px 34px}body[data-prem39] .p39-ders #tb.p39-pane .p39-read{font-size:1.09rem}}
+@media (max-width:359px){body[data-prem39] .p39-ders #tb.p39-pane{padding:18px 15px 22px}body[data-prem39] .p39-ders #tb.p39-pane .p39-read{font-size:1rem}}
+/* arama sonucundan gelen kelime vurgusu (V62.3) */
+mark.ar623{background:color-mix(in srgb,var(--p-gold,#E2B765) 38%,transparent);color:inherit;border-radius:4px;padding:0 2px;box-shadow:0 0 0 2px color-mix(in srgb,var(--p-gold,#E2B765) 30%,transparent);transition:background-color 1.6s ease,box-shadow 1.6s ease}
+body:not([data-prem39]) mark.ar623{background:color-mix(in srgb,var(--pri,#3B63E0) 26%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--pri,#3B63E0) 34%,transparent)}
+mark.ar623.sol{background-color:transparent;box-shadow:none}
+
+/* --- 2. alt menü: dört eşit sütun (Altın #bn50, Elmas nav.bnav). Gizli 5. düğme (Çalışmam, V62.2'de kaldırıldı) yer kaplamaz. --- */
+#bn50>button[data-v623-gizli],nav.bnav>button[data-v623-gizli]{display:none!important}
+#bn50{grid-template-columns:repeat(var(--n623,4),minmax(0,1fr))!important;justify-content:stretch!important}
+#bn50>button{min-width:0!important;width:auto!important;justify-self:stretch;margin:0!important}
+nav.bnav{justify-content:stretch;gap:0}
+nav.bnav>button:not([data-v623-gizli]){flex:1 1 0;min-width:0;max-width:none;margin:0}
+html.kb42 #bn50{display:none!important}
+:is(#bn50,nav.bnav)>button>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* --- 3. ana sayfa: Öğren · Pekiştir · Kendini Dene --- */
+.ops623{margin:14px 0 4px}
+.ops623 h2{margin:0 2px 10px;font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.ops623-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ops623-k{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:128px;padding:14px 12px 13px;border-radius:18px;text-align:left;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.ops623-k:active{transform:scale(.97)}
+.ops623-k b{font-size:.98rem;line-height:1.2;font-weight:800}
+.ops623-k small{font-size:.76rem;line-height:1.35;opacity:.86}
+.ops623-i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+.ops623-i svg{width:22px;height:22px}
+@media (max-width:359px){.ops623-g{gap:8px}.ops623-k{padding:12px 9px;min-height:120px}.ops623-k small{font-size:.72rem}}
+/* Elmas: sade, ferah */
+body:not([data-prem39]) .ops623-k{background:var(--surface,#101a33);border:1px solid var(--line,rgba(255,255,255,.08));box-shadow:0 1px 2px rgba(0,0,0,.08)}
+body:not([data-prem39]) .ops623-k small{color:var(--mut)}
+body:not([data-prem39]) .ops623-i{background:color-mix(in srgb,var(--pri,#3B63E0) 14%,transparent);color:var(--pt,var(--pri,#3B63E0))}
+body:not([data-prem39]) .ops623-k[data-k="pek"] .ops623-i{background:color-mix(in srgb,#14A38B 16%,transparent);color:#14A38B}
+body:not([data-prem39]) .ops623-k[data-k="dene"] .ops623-i{background:color-mix(in srgb,#8B5CF6 16%,transparent);color:#8B5CF6}
+html[data-theme="light"] body:not([data-prem39]) .ops623-k[data-k="pek"] .ops623-i{color:#0E7C69}
+html[data-theme="light"] body:not([data-prem39]) .ops623-k[data-k="dene"] .ops623-i{color:#6D3FD6}
+/* Altın: madalyon simge, ölçülü altın çizgi */
+body[data-prem39] .ops623{margin:18px 0 6px}
+body[data-prem39] .ops623 h2{font-family:Literata,Georgia,serif;font-weight:700;color:var(--p-ink)}
+body[data-prem39] .ops623-k{background:linear-gradient(180deg,color-mix(in srgb,var(--p-card2) 60%,var(--p-card)),var(--p-card));border:1px solid var(--p-line);color:var(--p-ink);box-shadow:var(--a56-sh,0 10px 24px -18px rgba(0,0,0,.6))}
+body[data-prem39] .ops623-k b{font-family:Literata,Georgia,serif;font-weight:700}
+body[data-prem39] .ops623-k small{color:var(--p-mut)}
+body[data-prem39] .ops623-i{border:1px solid color-mix(in srgb,var(--p-gold) 45%,transparent);background:color-mix(in srgb,var(--p-gold) 10%,transparent);color:var(--p-gold-t,var(--p-gold));border-radius:50%}
+.h46.tek623{grid-template-columns:1fr!important}
+.ah56-hz2.tek623{grid-template-columns:1fr!important}
+.h46.tek623 .h46-k:not([onclick*="calis"]){flex-direction:row!important;align-items:center!important;gap:14px;min-height:0!important;padding-top:14px;padding-bottom:14px}
+.ah56-hz2.tek623 .ah56-k:not([onclick*="calis"]){display:grid!important;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;min-height:0!important}
+.ah56-hz2.tek623 .ah56-k>.md56{grid-row:span 2}
+.ah56-hz2.tek623 .ah56-k>b{margin-top:0;align-self:end}
+.ah56-hz2.tek623 .ah56-k>small{align-self:start}
