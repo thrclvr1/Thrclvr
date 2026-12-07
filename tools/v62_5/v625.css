@@ -1,0 +1,25 @@
+/* ===== V62.5 ===== */
+/* dokunma alanları: 38–40 px kalan düğmeler en az 44 px */
+.tq-set .v-seg>button,.pr53 .pr53-b,.og54-tm,.rh517-yb{min-height:44px!important}
+/* giriş ekranı: Google yapılandırılmamışsa düğme soluk ama okunur; not satırı */
+#gir523 .g523-b.g625-kapali{opacity:.72}
+#gir523 .g625-n{max-width:340px;line-height:1.45}
+/* Profilim hesap kartı */
+.g625-k .g625-ok{color:#15803D;font-weight:700;margin:6px 0 2px}
+html[data-theme="dark"] .g625-k .g625-ok,body[data-prem39] .g625-k .g625-ok{color:#4ADE80}
+/* uygulama içi gizlilik politikası */
+.g625-pol{font-size:.95rem;line-height:1.6}
+.g625-pol section{border:1px solid var(--line,rgba(127,127,127,.3));border-radius:14px;padding:2px 14px 10px;margin:12px 0}
+.g625-pol h2{font-size:1.05rem;margin:14px 0 6px}
+.g625-pol ul,.g625-pol ol{padding-left:20px;margin:6px 0}.g625-pol li{margin:4px 0}
+.g625-pol table{width:100%;border-collapse:collapse;font-size:.9rem}
+.g625-pol thead{display:none}
+.g625-pol tr{display:block;padding:8px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.3))}
+.g625-pol td{display:block;padding:2px 0}
+.g625-pol td:first-child{font-weight:600}
+.g625-pol td:nth-child(2)::before{content:"Nerede: ";font-weight:600;opacity:.8}
+.g625-pol td:nth-child(3)::before{content:"Neden: ";font-weight:600;opacity:.8}
+.g625-pol code{font-size:.85em;word-break:break-all}
+.g625-pol .g625-alt{margin-top:14px}
+.g625-pol a{min-height:44px;display:inline-flex;align-items:center}
+.g625-pol li a,.g625-pol p a{display:inline;min-height:0}

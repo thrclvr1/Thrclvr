@@ -89,3 +89,6 @@ tools/v62_3/.okunur/
 tests/v62_3/.gerileme/
 tools/v62_4/.okunur/
 tests/v62_4/.gerileme/
+tools/v62_5/.okunur/
+tests/v62_5/.gerileme/
+tests/v62_5/.lib/

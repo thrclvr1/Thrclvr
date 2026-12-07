@@ -1,0 +1,148 @@
+{
+ "tarih": "2026-12-07T14:54:29.678Z",
+ "not": "Başsız Chromium + sahte DKAndroid köprüsü (gerçek telefon / gerçek Google girişi değil)",
+ "gecen": 28,
+ "toplam": 28,
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.5, index.html aynı; bütün veri/müzik/görsel/tema blokları V62.4 ile bayt bayt aynı; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok",
+   "ok": true,
+   "a": "{\"seed\":17,\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 HTML’de üçüncü taraf yazı tipi bağlantısı yok (fonts.googleapis/gstatic); Inter + Literata gömülü (OFL), örnek onrender adresi yok",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "A3 Android kaynağı: AccountManager hesap seçici yok; Google belgesi uygulamada doğrulanıyor (nonce ile istek, imza/iss/aud/exp/nonce/email_verified), belge sayfaya verilmiyor; veri silmede yedek dosyası siliniyor; yalnız 3 izin (INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED)",
+   "ok": true,
+   "a": "{\"hesapSeciciYok\":true,\"dogrulama\":true,\"belgeSayfayaGitmez\":true,\"yedekSil\":true,\"kontroller\":true,\"izinler\":true}"
+  },
+  {
+   "ad": "A4 gizlilik sayfaları: kök gizlilik.html = bağımsız site index.html (aynı metin), V62.5 tarihli; kullanıcı adı/GitHub/kişisel e-posta yok; Google girişi, yerel bildirim, Android yedeği, YouTube, saat doğrulaması, çocuklar, silme, iletişim bölümleri var; hesap-silme sayfası iki yerde",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "G1 APK açılış: giriş ekranı (Google + Misafir); Google düğmesi “Google hesabınla güvenli giriş”; “verilerin yalnız bu cihazda, bulut eşitleme kapalı” notu",
+   "ok": true,
+   "a": "{\"ekran\":true,\"g\":\"Google ile giriş\\nGoogle hesabınla güvenli giriş\",\"n\":\"Verilerin şimdilik yalnız bu cihazda saklanır; bulut eşitleme kapalıdır. Google hesabın yalnız kimliğini doğrulamak için kullanılır.\",\"misafir\":true}"
+  },
+  {
+   "ad": "G2 Google düğmesi → köprüye {tur:google, istemci, nonce (≥24 karakter, rastgele), dogrula:true}; eski hesap-sec mesajı gönderilmez",
+   "ok": true,
+   "a": "{\"tur\":\"google\",\"istemci\":\"123456789012-testistemci0abc.apps.googleusercontent.com\",\"nonce\":\"teNOBS-s4g99VPzadgobS5VrDsTi24oA\",\"dogrula\":true}"
+  },
+  {
+   "ad": "G3 doğrulanmış yanıt → giriş: mod google, dogrulandi, kullanici.o = SHA-256(dkab521|e-posta) (V52.1 ile aynı özet), kullanici.s = SHA-256(dkab625|sub); kimlik belgesi/nonce hiçbir yerde saklanmıyor; giriş ekranı kapandı",
+   "ok": true,
+   "a": "{\"mod\":\"google\",\"d\":true,\"u\":{\"ad\":\"Deneme Öğrenci\",\"eposta\":\"ogrenci@example.com\",\"roller\":[\"ogrenci\"],\"o\":\"8df019c66fdd1ff605b6999c54ef10f0570f129899ffe5f80c209263e1d50dd9\",\"s\":\"0557b6c85c4ead8b37f9ecb5faee4926af777d4889fbf454e404a6b6028e9dc0\"},\"ekran\":false}"
+  },
+  {
+   "ad": "G4 yeniden açılışta giriş sürüyor (giriş ekranı yok); Profilim hesap kartı: ad + e-posta, “Google tarafından doğrulandı”, “yalnız bu cihazda… bulut eşitleme kapalı”, Çıkış yap; “İstemci kimliğini gir” yok",
+   "ok": true,
+   "a": "Hesap Deneme Öğrenci ogrenci@example.com ✓ Google tarafından doğrulandı. Verilerin şimdilik yalnız bu cihazda saklanır; bulut eşitleme kapalıdır. Google hesabın yalnız kimliğini doğrulamak için kullanılır. Çıkış yap"
+  },
+  {
+   "ad": "G5 Çıkış yap → misafir, giriş ekranı geri geldi",
+   "ok": true,
+   "a": "{\"mod\":\"misafir\",\"ekran\":true}"
+  },
+  {
+   "ad": "G6 nonce uyuşmuyor → giriş YAPILMAZ (hesap misafir, ekran açık, mesaj açık); ardından Misafir ile devam çalışıyor",
+   "ok": true,
+   "a": "{\"mesaj\":\"Google girişi doğrulanamadı; giriş yapılmadı.\",\"sonra\":{\"ekran\":false,\"view\":\"home\"}}"
+  },
+  {
+   "ad": "G6 yanıtta dogrulandi yok → giriş YAPILMAZ (hesap misafir, ekran açık, mesaj açık); ardından Misafir ile devam çalışıyor",
+   "ok": true,
+   "a": "{\"mesaj\":\"Google girişi doğrulanamadı; giriş yapılmadı.\",\"sonra\":{\"ekran\":false,\"view\":\"home\"}}"
+  },
+  {
+   "ad": "G6 imza hatası → giriş YAPILMAZ (hesap misafir, ekran açık, mesaj açık); ardından Misafir ile devam çalışıyor",
+   "ok": true,
+   "a": "{\"mesaj\":\"Kimlik belgesinin imzası doğrulanamadı.\",\"sonra\":{\"ekran\":false,\"view\":\"home\"}}"
+  },
+  {
+   "ad": "G6 kullanıcı iptal etti → giriş YAPILMAZ (hesap misafir, ekran açık, mesaj yok); ardından Misafir ile devam çalışıyor",
+   "ok": true,
+   "a": "{\"mesaj\":\"\",\"sonra\":{\"ekran\":false,\"view\":\"home\"}}"
+  },
+  {
+   "ad": "Y1 Web istemci kimliği yokken: Google düğmesi “Bu sürümde henüz etkin değil”; dokununca açık mesaj, köprüye Google isteği GİTMEZ, sahte giriş yok; Misafir ile devam çalışıyor; Profilim kartı aynı açıklamayı veriyor",
+   "ok": true,
+   "a": "{\"e0\":{\"g\":\"Google ile giriş\\nBu sürümde henüz etkin değil\",\"kapali\":true},\"mesaj\":\"Google ile giriş bu uygulama sürümünde henüz etkin değil. Misafir olarak devam edebilirsin; ilerlemen bu cihazda saklanır.\",\"kart\":\"Hesap Misafir olarak kullanıyorsun. Verilerin yalnız bu cihazda saklanır. Google ile giriş bu uygulama sürümünde henüz etkin değil. Misafir olarak devam edebilirsin; verilerin bu cihazda saklanır.\"}"
+  },
+  {
+   "ad": "Y2 Yönetici (Google yokken): sahte Google adımı yok; yönetici ekranı doğrudan yönetici şifresi (PIN); seçim ekranındaki yönetici bağlantısı gizli (data-yon625)",
+   "ok": true,
+   "a": "{\"yon\":{\"gecis\":true,\"attr\":true,\"cmi\":false},\"ed\":{\"pin\":true,\"google\":false,\"metin\":\"YÖNETİCİ ŞİFRESİ Editör Onay Alanı Google ile giriş bu sürümde etkin değil; yönetici girişi yalnız yönetici şifresiyle yapılır. 6 haneli editör PIN'ini gir. Editör PIN'i 1 2 3 4 5 6 7 8 9 0 ⌫ Editör P\"}}"
+  },
+  {
+   "ad": "M1 V62.4’ten kalan doğrulanmamış (hesap seçiciyle yapılmış) giriş: oturum kapatıldı, giriş ekranında “Güvenlik güncellemesi… ilerlemen bu cihazda saklı” notu; ilerleme silinmedi, hesap kasasında (dk-kasa53) duruyor, misafir görünümüne geçmedi",
+   "ok": true,
+   "a": "{\"mesaj\":\"Güvenlik güncellemesi: Google girişi artık Google tarafından doğrulanıyor. Lütfen Google ile yeniden giriş yap. Önceki ilerlemen bu cihazda saklı; aynı Google hesabıyla girince geri gelir.\",\"kasa\":{\"aktif\":\"misafir\",\"var\":true,\"fav\":{\"s\":[9],\"k\":[\"TPC-9-1-01\"]}},\"favSimdi\":[]}"
+  },
+  {
+   "ad": "M2 aynı Google hesabıyla doğrulanmış giriş → aynı hesap özeti, eski ilerleme geri geldi (favori sınıf 9), not kalktı",
+   "ok": true,
+   "a": "{\"fav2\":[9],\"o\":true}"
+  },
+  {
+   "ad": "T1 doğrulanmış yönetici hesabı → yönetici şifresi ekranı (Adım 2 / 2), yönetici düğmeleri görünür",
+   "ok": true,
+   "a": "{\"view\":\"editor\",\"yonetici\":true,\"gizli\":false,\"metin\":\"ADIM 2 / 2 · YÖNETİCİ ŞİFRESİ Yönetici şifreni belirle 6 rakamdan oluşan kendi şifreni belirle. Bu şifreyi yalnız sen bileceksin; yönetici girişi bundan sonra G\"}"
+  },
+  {
+   "ad": "T2 başka (öğrenci) Google hesabı → öğrenme alanı, yönetici değil, yönetici düğmeleri gizli",
+   "ok": true,
+   "a": "{\"view\":\"home\",\"yonetici\":false,\"gizli\":true}"
+  },
+  {
+   "ad": "P1 Ayarlar › Verilerim › “Gizlilik politikası” → uygulama içinde açılır (dış tarayıcıya gitmez, internetsiz okunur): Kısaca, Google ile giriş, Bildirimler ve izinler, Üçüncü taraf, Çocuklar, Verilerinizi silme bölümleri; tablo telefonda alt alta; “Çevrimiçi sürümü aç” bağlantısı derlemedeki adres",
+   "ok": true,
+   "a": "{\"var\":true,\"h2\":[\"Kısaca\",\"Uygulama ve geliştirici\",\"Hangi veriler, nerede?\",\"Google ile giriş\",\"Bildirimler ve izinler (Android)\",\"Üçüncü taraf hizmetler ve kitaplıklar\",\"Çocuklar\",\"Verilerinizi silme\",\"Saklama süresi ve güvenlik\",\"Değişiklikler\"],\"dis\":\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\",\"tablo\":\"block\",\"tasma\":true,\"view\":\"ayar47\"}"
+  },
+  {
+   "ad": "P2 politikadaki “Ayarlar › Verilerim” bağlantısı pencereyi kapatıp Verilerim sekmesini açar",
+   "ok": true,
+   "a": "{\"view\":\"ayar47\",\"at\":\"veri\",\"pencere\":false}"
+  },
+  {
+   "ad": "P3 “Bütün verilerimi sil”: SİL yazılmadan yedek dosyasına dokunulmaz; SİL yazılınca köprüye yedek-sil (telefondaki yedek dosyası) ve bildirim-sil gider",
+   "ok": true,
+   "a": "{\"y0\":0,\"y1\":[\"yedek-sil\",\"bildirim-sil\",\"yedek-yaz\"]}"
+  },
+  {
+   "ad": "W1 web (tarayıcı) sürümünde giriş ekranı ve APK hesap kartı yok (davranış V62.4 ile aynı)",
+   "ok": true,
+   "a": "{\"ekran\":false,\"kart\":false}"
+  },
+  {
+   "ad": "W2 gömülü yazı tipleri yükleniyor (Inter ve Literata, Türkçe harfler: latin-ext); açılış + 8 ekran boyunca hiçbir dış adrese istek yok (Google Fonts dahil)",
+   "ok": true,
+   "a": "{\"yz\":{\"inter\":true,\"literata\":true,\"yuklu\":[\"Inter normal 400 700\",\"Inter normal 400 700\",\"Literata normal 400 800\",\"Literata normal 400 800\"]},\"DIS\":[]}"
+  },
+  {
+   "ad": "W3 APK (Altın): açılış ve ekranlar boyunca dış istek yok; var olmayan ses paketi (assets/audio/manifest.json) artık istenmiyor",
+   "ok": true,
+   "a": "{\"DIS\":[],\"ses\":[]}"
+  },
+  {
+   "ad": "W4 dokunma alanları: Kendini Dene “Konu bazlı/Karışık”, Profilim “Belirle/Değiştir”, öğretmen “Tema/Rehber” düğmeleri ≥ 44 px",
+   "ok": true,
+   "a": "[44,44,44,44,44,44]"
+  },
+  {
+   "ad": "E1 360 px telefonda giriş ekranı yatay taşmıyor",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "E2 bütün senaryolarda sayfa hatası (JS) yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}

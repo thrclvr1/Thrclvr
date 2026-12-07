@@ -1,0 +1,90 @@
+{
+ "tarih": "2026-12-07T14:54:39.115Z",
+ "not": "Masaüstü Java (JVM), test anahtarıyla imzalanmış sahte belgeler — gerçek Google belgesi ya da Android cihaz değil",
+ "sonuc": [
+  {
+   "ad": "K1 geçerli belge (RS256, JWKS'teki kid, doğru iss/aud/exp/nonce, doğrulanmış e-posta) kabul edilir; e-posta, sub, ad döner",
+   "ok": true
+  },
+  {
+   "ad": "K2 iss 'accounts.google.com' (https'siz) da kabul",
+   "ok": true
+  },
+  {
+   "ad": "K3 aud dizi olarak ve istemciyi içeriyorsa kabul",
+   "ok": true
+  },
+  {
+   "ad": "K4 başka anahtarla imzalanmış belge (aynı kid) reddedilir: imza",
+   "ok": true
+  },
+  {
+   "ad": "K5 içerik (e-posta) değiştirilmiş belge reddedilir: imza",
+   "ok": true
+  },
+  {
+   "ad": "K6 bilinmeyen kid: anahtarlar bir kez yeniden indirilir, yine yoksa reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K7 alg 'none' / HS256 reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K8 başka yayıncı (iss) reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K9 başka uygulamanın istemci kimliği (aud) reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K10 süresi dolmuş belge (exp 61 sn önce) reddedilir; 59 sn önce tolerans içinde",
+   "ok": true
+  },
+  {
+   "ad": "K11 ileri tarihli iat (+6 dk) reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K12 nonce farklı / belgede yok / istekte boş → reddedilir (yeniden oynatma)",
+   "ok": true
+  },
+  {
+   "ad": "K13 e-posta doğrulanmamış (false / \"false\") ya da e-posta yok → reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K14 sub yok → reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K15 bozuk biçim (2 parça, boş, base64 değil) → reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K16 Google anahtarları alınamazsa (ağ yok) giriş yapılmaz: ag",
+   "ok": true
+  },
+  {
+   "ad": "K17 boş istemci kimliği → reddedilir",
+   "ok": true
+  },
+  {
+   "ad": "K18 base64url çözücü 400 rastgele dizide java.util.Base64 ile aynı (dolgulu/dolgusuz)",
+   "ok": true
+  },
+  {
+   "ad": "K19 JWKS'ten RSA anahtarı (n, e) kurulur; bilinmeyen kid → null",
+   "ok": true
+  },
+  {
+   "ad": "K20 Cache-Control max-age önbellek süresi (sınırlı 1 dk – 24 sa; yoksa 6 sa)",
+   "ok": true
+  },
+  {
+   "ad": "K21 Google'ın GERÇEK anahtar listesi (https://www.googleapis.com/oauth2/v3/certs, bu çalıştırmada indirildi) okunur: 2/2 RSA anahtarı ≥2048 bit",
+   "ok": true
+  }
+ ]
+}
