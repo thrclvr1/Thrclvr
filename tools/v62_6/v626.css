@@ -1,0 +1,22 @@
+/* ===== V62.6: editör e-posta + şifre girişi, APK giriş ekranında “Editör girişi”, editör veri katmanları ===== */
+.e626 .e626-f{display:flex;flex-direction:column;gap:6px;width:100%;max-width:360px;margin:10px auto 0;text-align:left}
+.e626 .e626-f label{font-weight:600;font-size:.92rem;margin-top:6px}
+.e626 .e626-f input{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;font:inherit;font-size:1rem}
+.e626 .e626-f input:focus-visible{outline:3px solid color-mix(in srgb,currentColor 55%,transparent);outline-offset:2px}
+.e626 .e626-f .pin37-b{margin-top:10px;min-height:48px}
+.e626 .e626-f .pin37-m{min-height:1.3em;margin:6px 0 0}
+.e626 .pin37-ft .pin37-x{min-height:44px}
+#gir523 .g626-ed{min-height:44px;margin-top:2px;padding:8px 14px;border:0;background:transparent;color:#cdbf9c;font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:10px}
+#gir523 .g626-ed:focus-visible{outline:3px solid #e9cf8a;outline-offset:2px}
+.ek626{margin:16px 0;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,currentColor 4%,transparent)}
+.ek626 h2{margin:0 0 8px;font-size:1.05rem}
+.ek626-l{margin:0;display:grid;gap:10px}
+.ek626-l>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,currentColor 5%,transparent)}
+.ek626-l dt{font-weight:700}
+.ek626-l dt small{font-weight:400;opacity:.8;margin-left:4px}
+.ek626-l dd{margin:4px 0 0}
+.ek626-l dd.ek626-a{font-size:.88rem;opacity:.88}
+.ek626-uy{margin:10px 0 6px;font-size:.92rem}
+.ek626 .v38-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ek626 .v38-acts .v38-b{min-height:44px}
+#rh517-m[data-e626-gizli]{display:none!important}

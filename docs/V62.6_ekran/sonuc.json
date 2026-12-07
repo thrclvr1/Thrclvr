@@ -1,0 +1,158 @@
+{
+ "tarih": "2026-12-07T18:58:02.228Z",
+ "not": "Başsız Chromium + sahte DKAndroid köprüsü (gerçek telefon değil); editör hesabı deneme hesabı",
+ "gecen": 30,
+ "toplam": 30,
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.6, index.html aynı; ders/müfredat/müzik/görsel blokları V62.5 ile bayt bayt aynı (yalnız boş seed-yayin626 eklendi); editör hesabı özeti (T.YONETICI) ve ilk şifre özeti değişmedi; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok",
+   "ok": true,
+   "a": "{\"seed\":17,\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 gizlilik sayfaları V62.6: editör girişi öğrenci girişinden ayrı (e-posta + şifre, açık metin yok); “bütün verilerimi sil” editör kayıtlarını silmez; Google satırında “yönetici hesabını tanımak” yok; kullanıcı adı/GitHub/kişisel e-posta yok",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "E1 APK giriş ekranı: Google · Misafir · ayrı “Editör girişi”; dokununca e-posta + şifre formu açılır, giriş ekranı kapanır; Google isteği gitmez; öğrenci hesabı/giriş kaydı oluşmaz",
+   "ok": true,
+   "a": "{\"e0\":{\"ed\":\"Editör girişi\",\"g\":true,\"m\":true},\"view\":\"editor\",\"metin\":\"EDİTÖR ONAY ALANI Editör girişi Editör hesabının e-posta adresi ve şifresiyle giriş yap. E-posta adresi Şifre Giriş yap Şifremi unuttum Editör girişinden çık Editör girişi, öğrenci girişinden (Google \"}"
+  },
+  {
+   "ad": "E2 doğru e-posta + yanlış şifre ve yanlış e-posta + doğru şifre → ikisi de reddedilir, AYNI ileti (hangisinin yanlış olduğu söylenmez); kilit sayacı işler; editör alanı açılmaz",
+   "ok": true,
+   "a": "{\"m2\":\"E-posta adresi ya da şifre hatalı. Kilitlenmeden önce kalan deneme: 4.\",\"m3\":\"E-posta adresi ya da şifre hatalı. Kilitlenmeden önce kalan deneme: 3.\",\"kilit\":\"{\\\"n\\\":2,\\\"until\\\":0,\\\"r\\\":0}\"}"
+  },
+  {
+   "ad": "E3 doğru e-posta (büyük/küçük harf, boşluk fark etmez) + doğru şifre → Editör Onay Alanı açılır; şifre kaydı (dk-editor-pin38) BAYT BAYT aynı (değiştirilmedi); kilit sayacı silindi; öğrenci hesabı ve giriş kaydı yok; e-posta ve şifre hiçbir kayıtta yok; oturum yalnız sessionStorage",
+   "ok": true,
+   "a": "{\"view\":\"editor\",\"ss\":[\"dk-editor-oturum38\",\"dk-editor626\",\"dk-editor-oturum515\"]}"
+  },
+  {
+   "ad": "E4 editör çıkışı → editör oturumu kapanır (sessionStorage temiz), öğrenci seçimi yapılmadığı için APK giriş ekranı geri gelir; şifre kaydı aynı",
+   "ok": true,
+   "a": "{\"view\":\"home\",\"giris\":true}"
+  },
+  {
+   "ad": "E5 5 hatalı denemede giriş kilitlenir (form devre dışı, kalan süre yazılı; V51.5 kademeli kilit); kilitliyken giriş denemesi işlenmez",
+   "ok": true,
+   "a": "{\"kilitli\":{\"dis\":true,\"l\":60},\"mesaj\":\"Çok fazla hatalı deneme. Giriş geçici olarak kilitli; kalan süre: 1 dk 0 sn.\"}"
+  },
+  {
+   "ad": "E6 kendi şifresi olmayan telefonda e-posta + ilk (geçiş) şifresi editör alanını AÇMAZ, yeni şifre ister; yeni şifre kaydı {v:2, tuzlu özet, kaynak:yonetici, sürüm 1}; sonra ilk şifre geçersiz, yeni şifre geçerli",
+   "ok": true,
+   "a": "{\"R\":{\"v\":2,\"kaynak\":\"yonetici\",\"surum\":1}}"
+  },
+  {
+   "ad": "B1 Google ile giriş (hesap editör e-postasıyla aynı olsa bile) editör yetkisi VERMEZ: editöre yönlendirilmez, V38.edOk false; Editör alanı e-posta + şifre formunu ister",
+   "ok": true,
+   "a": "{\"view1\":\"home\",\"form\":true}"
+  },
+  {
+   "ad": "B2 Google oturumu açıkken editör girişi: öğrenci hesabı (dk-hesap46), hesap kasası (dk-kasa53) ve giriş kaydı DEĞİŞMEZ",
+   "ok": true,
+   "a": "{\"edOk\":true}"
+  },
+  {
+   "ad": "B3 öğrencinin Google çıkışı editör oturumunu KAPATMAZ (V38.edOk hâlâ true); editör çıkışı öğrenci hesabına dokunmaz",
+   "ok": true,
+   "a": "{\"edOk\":true}"
+  },
+  {
+   "ad": "B4 misafir kullanıcı: editör girişi ve çıkışı misafir giriş kaydını ve hesabı değiştirmez; çıkıştan sonra öğrenme alanı misafir olarak sürer",
+   "ok": true,
+   "a": "{\"giris\":\"{\\\"v\\\":1,\\\"tur\\\":\\\"misafir\\\"}\"}"
+  },
+  {
+   "ad": "B5 giriş noktaları: Mod paneli “Yönetici / Editör girişi (e-posta + şifre)”, seçim ekranı “Editör girişi (e-posta + şifre)”; “Google + PIN” yazısı yok; düğmeler gizlenmiyor",
+   "ok": true,
+   "a": "{\"gn\":{\"mod\":\"Yönetici / Editör girişi (e-posta + şifre)\",\"gizli\":false},\"sec\":\" Editör girişi (e-posta + şifre)\"}"
+  },
+  {
+   "ad": "U1 Google yapılandırılmamışken “Şifremi unuttum”: uygulama içinden sıfırlama YOK, nedeni ve seçenekler açıkça yazılı; köprüye istek gitmez; şifre kaydı aynı",
+   "ok": true,
+   "a": "EDİTÖR ŞİFRESİ Şifremi unuttum Editör şifresi yalnız bu telefonda (tuzlu özet olarak) saklanır ve uygulamada geri getirilemez. Güvenli sıfırlama, yönetici Google hesabının doğrulanmasını gerektirir; Google girişi bu sürümde henüz etkin olmadığı için şifre uygu"
+  },
+  {
+   "ad": "U2 Google yapılandırılmışken: editör olmayan Google hesabıyla doğrulama → şifre yenilenemez (“editör hesabı değil”); öğrenci hesabı değişmez",
+   "ok": true,
+   "a": "{\"mesaj\":\"Bu Google hesabı editör hesabı değil.\"}"
+  },
+  {
+   "ad": "U3 Google yapılandırılmışken: editör hesabı Google ile DOĞRULANINCA yeni şifre belirlenir, editör alanı açılır; öğrenci hesabı değişmez",
+   "ok": true,
+   "a": "{\"mesaj\":\"\"}"
+  },
+  {
+   "ad": "O1 boş cihazda kuyruklar 215 onay · 254 kaynak · 223 eşleşme · 0 düzenleme · 0 ret (ekrandaki sayılarla aynı); sayılar gömülü havuzdan hesaplanıyor: her kayıt bir kez (tekrar yok); havuz sayıları seed-curriculum ile aynı; üç katman kartı “Onay, herkese yayın değildir”",
+   "ok": true,
+   "a": "{\"n\":{\"bekleyen\":215,\"kaynak\":254,\"eslesme\":223,\"duzeltme\":0,\"red\":0,\"onay\":0,\"yayinda\":0,\"log\":0,\"arsiv51\":0},\"toplam\":692,\"havuz\":{\"topics\":246,\"questions\":723,\"flashcards\":672,\"outcomeLinks\":223},\"seed\":{\"topics\":246,\"questions\":723,\"flashcards\":672,\"outcomeLinks\":223}}"
+  },
+  {
+   "ad": "O2 onay/ret kuyrukları gerçek kayıtla değişir: 1 konu + 1 soru onaylı 1 kart reddedildi (bekleyen 215→212); onaylı konu “Yayımla” ile öğrenci içeriğine (dk2 yaması) yazıldı",
+   "ok": true,
+   "a": "{\"n\":{\"bekleyen\":212,\"kaynak\":254,\"eslesme\":223,\"duzeltme\":0,\"red\":1,\"onay\":2,\"yayinda\":1,\"log\":6,\"arsiv51\":0},\"yay\":true}"
+  },
+  {
+   "ad": "O3 uygulama yeniden açılınca kararlar KALICI (IndexedDB): sayılar aynı (212/2 onay/1 ret/1 yayında), onaylananlar bekleyen kuyruğuna geri DÖNMEZ, yayımlanan içerik öğrenci tarafında duruyor",
+   "ok": true,
+   "a": "{\"n\":{\"bekleyen\":212,\"kaynak\":254,\"eslesme\":223,\"duzeltme\":0,\"red\":1,\"onay\":2,\"yayinda\":1,\"log\":6,\"arsiv51\":0},\"st\":\"published\",\"alt\":\"V62.6 deneme alt başlığı\",\"kuyrukta\":false,\"yer\":\"IndexedDB\"}"
+  },
+  {
+   "ad": "O4 aynı telefondaki öğrenci ekranı: yayımlanan sürüm görünür; reddedilen kart öğrenciye gösterilmez (V51 yayın kuralı)",
+   "ok": true,
+   "a": "{\"edOk\":false,\"alt\":\"V62.6 deneme alt başlığı\",\"vis\":true,\"redVis\":false}"
+  },
+  {
+   "ad": "O5 “Yayın paketini dışa aktar” yalnız yayımlanmış kaydı (1 konu, onaylı sürümün alanlarıyla) JSON dosyası olarak verir; onaylı ama yayımlanmamış soru pakete girmez",
+   "ok": true,
+   "a": "{\"adet\":1,\"dosya\":\"dkab-yayin-paketi-2026-12-07.json\"}"
+  },
+  {
+   "ad": "O6 “Bu cihazdaki bütün verilerimi sil” sonrası editör verisi KORUNUR: sayılar 215’e DÖNMEZ (212 / 2 onay / 1 ret / 1 yayında), yayımlanan içerik duruyor, editör şifre kaydı ve kilit kaydı aynı; pencere ve Verilerim metni bunu söylüyor",
+   "ok": true,
+   "a": "{\"n\":{\"bekleyen\":212,\"kaynak\":254,\"eslesme\":223,\"duzeltme\":0,\"red\":1,\"onay\":2,\"yayinda\":1,\"log\":6,\"arsiv51\":0},\"st\":\"published\"}"
+  },
+  {
+   "ad": "O7 aynı silme öğrenci verisini siler (profil/sınıf, giriş kaydı, tercihler, rehber); dk2’de yalnız içerik yamaları kalır (ilerleme alanı yok)",
+   "ok": true,
+   "a": "{\"silinen\":[\"dk-profil53\",\"dk-giris523\",\"dk-deneyim39\",\"dk-rehber517\"],\"dk2\":[\"patch\",\"added\",\"raw\",\"dataVersion\",\"migrationLog\"]}"
+  },
+  {
+   "ad": "O8 silmeden sonra uygulama ilk açılış hâline döner (APK giriş ekranı); oradaki “Editör girişi” ile editör aynı e-posta + aynı şifreyle girer (şifre ilk şifreye DÖNMEDİ); ilk açılış tanıtımı editör formunu örtmüyor (gizli, işaretlenmedi)",
+   "ok": true,
+   "a": "{\"view\":\"editor\",\"rhGizli\":{\"var\":true,\"gor\":false}}"
+  },
+  {
+   "ad": "O9 BAŞKA CİHAZ (ayrı depolama): editörün onayı ve yayını YOK — sayılar 215/254/223, konu taslak durumunda, eski metin. Ortak sunucu olmadığı için onay başka kullanıcılara yansımaz",
+   "ok": true,
+   "a": "{\"n\":{\"bekleyen\":215,\"kaynak\":254,\"eslesme\":223,\"duzeltme\":0,\"red\":0,\"onay\":0,\"yayinda\":0,\"log\":0,\"arsiv51\":0},\"st\":\"draft\",\"alt\":\"Eser varsa sahibi vardır; düzen varsa düzenleyeni vardır\"}"
+  },
+  {
+   "ad": "O10 “Onay ve yayın kayıtlarını sıfırla” (yalnız editör, SİL onayı olmadan hiçbir şey olmaz): yayın birebir geri alındı → konu gömülü havuzdaki hâline döndü (alt başlık ve bölümler aynı), sayılar ilk hâle (215/254/223/0/0) döndü; editör şifresi ve oturumu duruyor; konu ekranı sorunsuz açılıyor",
+   "ok": true,
+   "a": "{\"n\":{\"bekleyen\":215,\"kaynak\":254,\"eslesme\":223,\"duzeltme\":0,\"red\":0,\"onay\":0,\"yayinda\":0,\"log\":0,\"arsiv51\":0},\"st\":\"draft\",\"seedSt\":\"draft\",\"alt\":\"Eser varsa sahibi vardır; düzen varsa düzenleyeni vardır\",\"seedAlt\":\"Eser varsa sahibi vardır; düzen varsa düzenleyeni vardır\",\"secAyni\":true,\"patch\":false,\"pinAyni\":true,\"edOk\":true,\"yok\":2,\"sp\":true,\"konu\":{\"view\":\"topic\",\"h\":\"Düzenden Yaratıcıya: Allah'ın Varlığı ve Birliği\",\"uzun\":4055}}"
+  },
+  {
+   "ad": "M1 yayın paketi yeni sürüme gömülünce (seed-yayin626) BAŞKA bir cihazda, hiçbir editör kaydı olmadan: konu yayımlanmış, onaylı sürümün metniyle; bekleyen kuyruğundan çıktı (214); yerel kayda bir şey yazılmadı",
+   "ok": true,
+   "a": "{\"n\":{\"bekleyen\":214,\"kaynak\":254,\"eslesme\":223,\"duzeltme\":0,\"red\":0,\"onay\":0,\"yayinda\":0,\"log\":0,\"arsiv51\":0},\"st\":\"published\"}"
+  },
+  {
+   "ad": "W1 web sürümünde de editör girişi e-posta + şifre (Google kurulumu/sunucu istemez); doğru bilgilerle açılır",
+   "ok": true,
+   "a": "{\"view\":\"editor\"}"
+  },
+  {
+   "ad": "W2 360 px telefonda editör giriş formu taşmıyor; alanlar ve düğmeler ≥ 44 px",
+   "ok": true,
+   "a": "{\"tasma\":true,\"yuk\":[48,48,48,44,44]}"
+  },
+  {
+   "ad": "W3 dış istek yok; bütün senaryolarda sayfa hatası (JS) yok",
+   "ok": true,
+   "a": "{\"DIS\":[],\"HATA\":[]}"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ Bu klasör, uygulamanın gizlilik politikasını ve veri silme sayfasını **ayr
 | `index.html` | Gizlilik politikası. Google Play Console'a bu sayfanın adresi yazılır. |
 | `hesap-silme.html` | “Verilerimi nasıl silerim?” sayfası. Play Console › Veri güvenliği › Veri silme bağlantısı. |
 
-Bu dosyaları elle düzenlemeyin; derleme yeniden yazar. Tek kaynak `tools/v62_5/gizlilik/govde.html` ve `silme_govde.html` dosyalarıdır. Değiştirdikten sonra `python3 tools/v62_5/build625.py` çalıştırın. Aynı metin üç yere yazılır:
+Bu dosyaları elle düzenlemeyin; derleme yeniden yazar. Tek kaynak `tools/v62_6/gizlilik/govde.html` ve `silme_govde.html` dosyalarıdır (V62.6'dan beri). Değiştirdikten sonra `python3 tools/v62_6/build626.py` çalıştırın. Aynı metin üç yere yazılır:
 
 - uygulamanın içi (internetsiz okunur);
 - depo kökündeki `gizlilik.html` (eski bağlantılar çalışmaya devam eder);
@@ -31,7 +31,7 @@ Bu adımları sizin GitHub hesabınızla siz yapacaksınız. Ben GitHub'da hesap
 3. **Add file › Upload files** ile bu klasördeki `index.html` ve `hesap-silme.html` dosyalarını yükleyin, ardından **Commit changes**'e basın.
 4. **Settings › Pages** bölümünde *Source* = **Deploy from a branch**, *Branch* = `main` / `(root)` seçip **Save**'e basın.
 5. 1–3 dakika sonra `https://dkab-uygulama.github.io/` adresini açarak sayfanın göründüğünü denetleyin.
-6. `tools/v62_5/ayar.json` içinde `gizlilikUrl` değerini yeni adresle değiştirin (ör. `https://dkab-uygulama.github.io/`). Ardından `python3 tools/v62_5/build625.py` ile yeniden derleyin ve APK/AAB'yi yeniden üretin. Uygulamadaki “Çevrimiçi sürümü aç” bağlantısı yeni adrese gider.
+6. `tools/v62_5/ayar.json` içinde `gizlilikUrl` değerini yeni adresle değiştirin (ör. `https://dkab-uygulama.github.io/`). Ardından `python3 tools/v62_6/build626.py` ile yeniden derleyin (ayar dosyası hâlâ `tools/v62_5/ayar.json`) ve APK/AAB'yi yeniden üretin. Uygulamadaki “Çevrimiçi sürümü aç” bağlantısı yeni adrese gider.
 7. Google Play Console'da şu iki adresi girin:
    - **Uygulama içeriği › Gizlilik politikası**: `https://dkab-uygulama.github.io/`
    - **Veri güvenliği › Veri silme**: `https://dkab-uygulama.github.io/hesap-silme.html`
