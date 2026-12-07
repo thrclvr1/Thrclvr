@@ -1,0 +1,197 @@
+{
+ "tarih": "2026-12-07T11:31:00.936Z",
+ "gecen": 38,
+ "toplam": 38,
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.4, index.html aynı; bütün veri/müzik/görsel/tema blokları (ders içerikleri, kartlar, sureler dahil) V62.3 ile bayt bayt aynı; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok",
+   "ok": true,
+   "a": "{\"seed\":17,\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 Android paketleme kaynağı: POST_NOTIFICATIONS + RECEIVE_BOOT_COMPLETED izinleri, iki dışa kapalı alıcı, açılış/güncelleme/saat değişimi olayları, tek alarm (setAndAllowWhileIdle, tam zamanlı alarm izni yok) + sabit bildirim kimliği, bildirim kanalı, köprü mesajları, Android 13+ izin isteği, bildirimden açılış (onNewIntent + soğuk açılış), açılışta günün hatırlatmasını iptal, hedef API 36",
+   "ok": true,
+   "a": "{\"izin\":true,\"alicilar\":true,\"olaylar\":true,\"alarm\":true,\"kanal\":true,\"kopru\":true,\"izinIstegi\":true,\"acilis\":true,\"hedef36\":true}"
+  },
+  {
+   "ad": "H1 Elmas ana sayfa: “Öğren” kartı yok, Oyunlar/Oyun Dünyası kartı yok, “Oyunlarla pekiştir” yok, Elmas “Sınıfım · Bugün 0/20” bölümü yok; Pekiştir + Kendini Dene, Altın Yolculuk, Keşif, arama duruyor; son konu yokken devam kartı yok",
+   "ok": true,
+   "a": "{\"view\":\"home\",\"devam\":0,\"devamMetin\":[],\"devamHedef\":[],\"ops\":[\"pek\",\"dene\"],\"ogren\":0,\"oyunKart\":0,\"dv54\":0,\"hedefHalka\":0,\"yolculuk\":1,\"kesif\":1,\"arama\":1}"
+  },
+  {
+   "ad": "H3 Elmas: Pekiştir kartı → Pekiştir, Kendini Dene kartı → Kendini Dene; dersler alt menüden (Derslerim/Sınıfım) açılıyor",
+   "ok": true,
+   "a": "{\"v1\":\"pek\",\"v2\":\"dene\"}"
+  },
+  {
+   "ad": "H2 Altın ana sayfa: “Öğren” kartı yok, Oyunlar/Oyun Dünyası kartı yok, “Oyunlarla pekiştir” yok, Elmas “Sınıfım · Bugün 0/20” bölümü yok; Pekiştir + Kendini Dene, Altın Yolculuk, Keşif, arama duruyor; son konu yokken devam kartı yok",
+   "ok": true,
+   "a": "{\"view\":\"pdunya\",\"devam\":0,\"devamMetin\":[],\"devamHedef\":[],\"ops\":[\"pek\",\"dene\"],\"ogren\":0,\"oyunKart\":0,\"dv54\":0,\"hedefHalka\":0,\"yolculuk\":1,\"kesif\":1,\"arama\":1}"
+  },
+  {
+   "ad": "H4 Altın: Pekiştir kartı → Pekiştir, Kendini Dene kartı → Kendini Dene; dersler alt menüden (Derslerim/Sınıfım) açılıyor",
+   "ok": true,
+   "a": "{\"v1\":\"pek\",\"v2\":\"dene\"}"
+  },
+  {
+   "ad": "D1 Elmas: konu açılınca tek devam kartı, doğru sınıf ve konu; dokununca doğrudan o konunun anlatımı",
+   "ok": true,
+   "a": "{\"T\":{\"id\":\"TPC-7-1-01\",\"ad\":\"VARLIKLAR ÂLEMİ\",\"g\":7},\"e1\":[\"Kaldığın yerden devam et · 7. sınıf VARLIKLAR ÂLEMİ\"],\"e2\":{\"view\":\"topic\",\"t\":\"TPC-7-1-01\"}}"
+  },
+  {
+   "ad": "D2 Altın’a geçince: yine tek devam kartı (aynı son konu), doğru sınıf; dokununca doğrudan o konunun Altın ders ekranı; günlük hedef halkası yok",
+   "ok": true,
+   "a": "{\"a1\":[\"KALDIĞIN YERDEN DEVAM ET · 7. SINIF VARLIKLAR ÂLEMİ Melek Ve Ahiret İnancı Devam et\"],\"a2\":{\"view\":\"pders\",\"pt\":\"TPC-7-1-01\"}}"
+  },
+  {
+   "ad": "D3 Altın’da başka sınıftan konu açıp Elmas’a dönünce: tek kart, yeni son konu (9. sınıf); uygulama yeniden açılınca da aynı (yalnız son konu hatırlanır)",
+   "ok": true,
+   "a": "{\"T2\":{\"id\":\"TPC-9-1-01\",\"ad\":\"İnsan ve İnsanın Yaratılışı\",\"g\":9},\"e3\":[\"Kaldığın yerden devam et · 9. sınıf İnsan ve İnsanın Yaratılışı\"],\"e4\":[\"Kaldığın yerden devam et · 9. sınıf İnsan ve İnsanın Yaratılışı\"]}"
+  },
+  {
+   "ad": "P1 Elmas Pekiştir: Tekrar Planım, Kart durumum (görülen kart, Biliyorum/Kararsızım/Tekrar etmeliyim sayıları) ve Oyunlarla pekiştir yok; Bilgi Kartları, Karışanlar, Kodlama, Hikâyeler, Tablolar duruyor; Tekrar Planı rotası Pekiştir’e döner",
+   "ok": true,
+   "a": "{\"plan\":false,\"durum\":false,\"oyun\":false,\"hb\":[\"Bilgi Kartları\",\"Karışanlar\",\"Kodlama\",\"Hikâyeler\",\"Tablolar\"],\"plan_rota\":\"pek\"}"
+  },
+  {
+   "ad": "P3 Bilgi kartları çalışıyor: dokununca çevrilir, işaretleyince sonraki karta geçer, Karıştır sırayı değiştirir; “Bugün tekrar” süzgeci ve durum sayıları görünmez",
+   "ok": true,
+   "a": "{\"k0\":{\"k\":\"all:\",\"i\":0,\"flip\":false,\"ids\":\"FC-DKAB-4-0001,FC-DKAB-4-0002,FC-DKAB-4-0003,FC-DKAB-4-0004,FC-DKAB-4-0005\"},\"f1\":true,\"i1\":1,\"k1\":{\"shuf\":true,\"ids\":\"FC-DKAB-5-0009,FC-DKAB-4-0050,FC26-TPC-6-1-02-01,FC-DKAB-4-0062,FC26-TPC-6-2-02-08\",\"bugun\":0,\"sayi\":0}}"
+  },
+  {
+   "ad": "P4 kart işaretleri kalıcı değil: yeniden açılışta bellekte kart durumu yok; diskteki eski (V62.2 öncesi) kart kaydı silinmedi, üzerine yazılmadı",
+   "ok": true,
+   "a": "{\"disk\":{\"FC-ESKI-1\":{\"lvl\":\"ok\",\"last\":\"ok\",\"due\":1,\"n\":3}},\"sonra\":{\"bellek\":0,\"disk\":{\"FC-ESKI-1\":{\"lvl\":\"ok\",\"last\":\"ok\",\"due\":1,\"n\":3}}}}"
+  },
+  {
+   "ad": "P2 Altın Pekiştir: Tekrar Planım, Kart durumum (görülen kart, Biliyorum/Kararsızım/Tekrar etmeliyim sayıları) ve Oyunlarla pekiştir yok; Bilgi Kartları, Karışanlar, Kodlama, Hikâyeler, Tablolar duruyor; Tekrar Planı rotası Pekiştir’e döner",
+   "ok": true,
+   "a": "{\"plan\":false,\"durum\":false,\"oyun\":false,\"hb\":[\"Bilgi Kartları\",\"Karışanlar\",\"Kodlama\",\"Hikâyeler\",\"Tablolar\"],\"plan_rota\":\"pek\"}"
+  },
+  {
+   "ad": "R1 Elmas Profilim: “Gizlilik ve verilerim” kartı yok; Koleksiyon ve mod kartları duruyor; “Ayarlar” özetinde Bildirimler ve Verilerim satırları",
+   "ok": true,
+   "a": "{\"hz\":false,\"gizlilikMetni\":false,\"baslik\":\"Ayarlar\",\"satir\":[\"\",\"Tema\",\"\",\"Animasyonlar\",\"\",\"Ses ve müzik\",\"\",\"Ders Atmosferi\",\"Bildirimler\",\"Verilerim\"],\"kol\":true,\"mod\":true}"
+  },
+  {
+   "ad": "R3 Elmas Ayarlar › Verilerim: silinecekler (sınıf/profil, Altın Yolculuk ve ödüller, ayarlar, bildirimler, oyun/Kütüphane, öğretmen kayıtları, Android yedeği) listeli, silme düğmesi ve gizlilik politikası bağlantısı; Bildirimler sekmesi (tarayıcıda “yalnız Android uygulamasında”); eski sekmeler (Tema) aynen çalışır",
+   "ok": true,
+   "a": "{\"v\":{\"view\":\"ayar47\",\"at\":\"veri\",\"sec\":[\"Verilerim\"],\"h1\":\"Ayarlar\",\"liste\":[\"Sınıf ve profil\",\"Altın Yolculuk ve ödüller\",\"Ayarlar\",\"Bildirimler\",\"Oyun ve Kütüphane kayıtları\",\"Öğretmen ve editör kayıtları (varsa)\",\"Android yedeği\"],\"sil\":true,\"gizlilik\":\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\"},\"bl\":\"Günlük hatırlatma bildirimleri yalnız Android uygulamasında çalışır. Tarayıcıda \",\"tm\":{\"at\":\"tema\",\"on\":[\"Tema\"],\"ek\":0,\"panel\":true}}"
+  },
+  {
+   "ad": "R2 Altın Profilim: “Gizlilik ve verilerim” kartı yok; Koleksiyon ve mod kartları duruyor; “Ayarlar” özetinde Bildirimler ve Verilerim satırları",
+   "ok": true,
+   "a": "{\"hz\":false,\"gizlilikMetni\":false,\"baslik\":\"Ayarlar\",\"satir\":[\"\",\"Tema\",\"\",\"Animasyonlar\",\"\",\"Ses ve müzik\",\"\",\"Ders Atmosferi\",\"Bildirimler\",\"Verilerim\"],\"kol\":true,\"mod\":true}"
+  },
+  {
+   "ad": "R4 Altın Ayarlar › Verilerim: silinecekler (sınıf/profil, Altın Yolculuk ve ödüller, ayarlar, bildirimler, oyun/Kütüphane, öğretmen kayıtları, Android yedeği) listeli, silme düğmesi ve gizlilik politikası bağlantısı; Bildirimler sekmesi (tarayıcıda “yalnız Android uygulamasında”); eski sekmeler (Tema) aynen çalışır",
+   "ok": true,
+   "a": "{\"v\":{\"view\":\"ayar47\",\"at\":\"veri\",\"sec\":[\"Verilerim\"],\"h1\":\"Ayarlar\",\"liste\":[\"Sınıf ve profil\",\"Altın Yolculuk ve ödüller\",\"Ayarlar\",\"Bildirimler\",\"Oyun ve Kütüphane kayıtları\",\"Öğretmen ve editör kayıtları (varsa)\",\"Android yedeği\"],\"sil\":true,\"gizlilik\":\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\"},\"bl\":\"Günlük hatırlatma bildirimleri yalnız Android uygulamasında çalışır. Tarayıcıda \",\"tm\":{\"at\":\"tema\",\"on\":[\"Tema\"],\"ek\":0,\"panel\":true}}"
+  },
+  {
+   "ad": "S1 silme önce açık onay penceresi açar: silinecekler tek tek listeli (ödüller, avatarlar, favoriler, ayarlar, bildirimler dahil) ve SİL yazılmadan “Kalıcı olarak sil” hiçbir şeyi silmez",
+   "ok": true,
+   "a": "{\"once\":{\"n\":17,\"odul\":true,\"fav\":true},\"pen\":{\"baslik\":\"Bütün verilerin silinsin mi?\",\"liste\":[\"Sınıf ve profil\",\"Altın Yolculuk ve ödüller\",\"Ayarlar\",\"Bildirimler\",\"Oyun ve Kütüphane kayıtları\",\"Öğretmen ve editör kayıtları (varsa)\",\"Android yedeği\"],\"kutu\":true},\"onaysiz\":{\"n\":17,\"odul\":true,\"pencere\":true,\"sil\":0}}"
+  },
+  {
+   "ad": "S2 SİL yazıp onaylayınca: önce uygulamaya “bildirim-sil” gider (planlanan hatırlatma iptal), sonra bütün veriler silinir ve uygulama ilk kurulum hâlinde açılır (mod seçim ekranı); favoriler, bildirim ve tema ayarı yok; ödüller sıfırdan (en çok bugünkü 1 giriş günü); Android yedeği işaretli (geri yüklenmez)",
+   "ok": true,
+   "a": "{\"giden\":[\"yedek-oku\",\"yedek-yaz\",\"zaman\",\"bildirim-durum\",\"bildirim-ayar\",\"bildirim-sil\"],\"anahtar\":[\"__s\",\"dk-anon61\",\"dk-kasa53\",\"dk-odul61\",\"dk-tema54\",\"dk-yedek522\",\"dk2\"],\"yedek\":{\"v\":1,\"t\":\"2026-12-07T11:28:16.011Z\",\"silindi\":1},\"secim\":true,\"odulGun\":[0]}"
+  },
+  {
+   "ad": "B1 açılışta uygulamaya durum sorulur ve tercih iletilir (varsayılan: kapalı, 19:00); kendiliğinden izin istenmez; Altın Yolculuk kartında bir kez “Hatırlat / Şimdi değil” daveti",
+   "ok": true,
+   "a": "{\"ac0\":{\"giden\":[\"yedek-oku\",\"yedek-yaz\",\"zaman\",\"bildirim-durum\",\"bildirim-ayar\"],\"kayit\":null},\"davet\":\"Yolculuğu unutmamak için günde bir kısa hatırlatma ister misin? Hatırlat Şimdi değil\"}"
+  },
+  {
+   "ad": "B2 açınca Android 13+ izni istenir; izin verilince hatırlatma açık, saat seçilebilir, uygulamaya {acik:true, 19:00} gider",
+   "ok": true,
+   "a": "{\"a1\":{\"tur\":\"bildirim-ayar\",\"acik\":true,\"saat\":19,\"dakika\":0,\"tamam\":false,\"yakin\":true},\"r1\":{\"kayit\":{\"v\":1,\"acik\":true,\"saat\":19,\"dakika\":0,\"davet\":\"acildi\",\"t\":\"2026-12-07T11:28:24.371Z\"},\"anah\":\"true\",\"saat\":true,\"izinIstendi\":1}}"
+  },
+  {
+   "ad": "B3 saat değişince yeni saat kaydedilir ve uygulamaya iletilir (07:30)",
+   "ok": true,
+   "a": "{\"tur\":\"bildirim-ayar\",\"acik\":true,\"saat\":7,\"dakika\":30,\"tamam\":false,\"yakin\":true}"
+  },
+  {
+   "ad": "B4 mod değişimi (Elmas → Altın → Elmas) bildirim ayarını değiştirmez",
+   "ok": true,
+   "a": "{\"k0o\":{\"v\":1,\"acik\":true,\"saat\":7,\"dakika\":30,\"davet\":\"acildi\",\"t\":\"2026-12-07T11:28:25.306Z\"},\"k1o\":{\"v\":1,\"acik\":true,\"saat\":7,\"dakika\":30,\"davet\":\"acildi\",\"t\":\"2026-12-07T11:28:25.306Z\"}}"
+  },
+  {
+   "ad": "B5 ödül sistemi durdurulunca / Altın Yolculuk tamamlanınca uygulamaya tamam:true gider (uygulama bildirim planlamaz — kural testi K3/K7)",
+   "ok": true,
+   "a": "{\"tur\":\"bildirim-ayar\",\"acik\":true,\"saat\":7,\"dakika\":30,\"tamam\":true,\"yakin\":false}"
+  },
+  {
+   "ad": "B6 kapatınca uygulamaya acik:false gider (uygulama planlananı iptal eder — kural testi K7)",
+   "ok": true,
+   "a": "{\"tur\":\"bildirim-ayar\",\"acik\":false,\"saat\":7,\"dakika\":30,\"tamam\":true,\"yakin\":false}"
+  },
+  {
+   "ad": "B7 izin reddedilirse: hatırlatma kapalı kalır, hata yok; “Bildirim izni kapalı” notu ve Android bildirim ayarlarını açan düğme (köprü bildirim-sistem)",
+   "ok": true,
+   "a": "{\"kayit\":{},\"anah\":\"false\",\"uyari\":true,\"ayarDugmesi\":true,\"ozet\":\"Kapalı\"}"
+  },
+  {
+   "ad": "B8 Android 12 ve altı (izin penceresi yok): açınca doğrudan açık, uygulamaya acik:true gider",
+   "ok": true,
+   "a": "{\"tur\":\"bildirim-ayar\",\"acik\":true,\"saat\":19,\"dakika\":0,\"tamam\":false,\"yakin\":true}"
+  },
+  {
+   "ad": "B9 davet “Şimdi değil” ile kapanır ve yeniden çizimde bir daha görünmez",
+   "ok": true,
+   "a": "{\"d0\":true,\"d1\":{\"dv\":false,\"davet\":\"kapandi\"}}"
+  },
+  {
+   "ad": "B10 Elmas: bildirimden soğuk açılışta ve uygulama açıkken dokununca ana sayfa açılır, Altın Yolculuk kartı ekranın ortasına kaydırılır ve kısa vurgulanır",
+   "ok": true,
+   "a": "{\"r\":{\"view\":\"home\",\"kart\":true,\"gorunur\":true,\"vurgu\":1,\"y\":0},\"r2\":{\"view\":\"home\",\"gorunur\":true,\"vurgu\":1}}"
+  },
+  {
+   "ad": "B11 Altın: bildirimden soğuk açılışta ve uygulama açıkken dokununca ana sayfa açılır, Altın Yolculuk kartı ekranın ortasına kaydırılır ve kısa vurgulanır",
+   "ok": true,
+   "a": "{\"r\":{\"view\":\"pdunya\",\"kart\":true,\"gorunur\":true,\"vurgu\":1,\"y\":525},\"r2\":{\"view\":\"pdunya\",\"gorunur\":true,\"vurgu\":1}}"
+  },
+  {
+   "ad": "N1 Altın (Koridor · Sınıfım · Oyunlar · Profilim; koridorun kendisinde alt menü yok — V62.3 ile aynı): 320–600 px'te alt menü kenardan kenara (sol/sağ/alt boşluk 0), dört eşit sekme (%25 ±1,2), aşağı kaydırınca da yazılar görünür, tek seçili sekme, gösterge seçili sekmenin ortasında, yatay taşma yok",
+   "ok": true,
+   "a": "[{\"v\":\"psinif\",\"sol\":0,\"sag\":0,\"oran\":[24.6,24.6,24.6,24.6],\"cz\":-0.1},{\"v\":\"pek\",\"sol\":0,\"sag\":0,\"oran\":[24.6,24.6,24.6,24.6],\"cz\":-0.1},{\"v\":\"dene\",\"sol\":0,\"sag\":0,\"oran\":[24.6,24.6,24.6,24.6],\"cz\":-0.1},{\"v\":\"profil46\",\"sol\":0,\"sag\":0,\"oran\":[24.6,24.6,24.6,24.6],\"cz\":-0.1}]"
+  },
+  {
+   "ad": "N2 Elmas (Ana sayfa · Derslerim · Oyunlar · Profilim): 320–600 px'te alt menü kenardan kenara (sol/sağ/alt boşluk 0), dört eşit sekme (%25 ±1,2), aşağı kaydırınca da yazılar görünür, tek seçili sekme, gösterge seçili sekmenin ortasında, yatay taşma yok",
+   "ok": true,
+   "a": "[{\"v\":\"home\",\"sol\":0,\"sag\":0,\"oran\":[25,25,25,25],\"cz\":0.3},{\"v\":\"classes\",\"sol\":0,\"sag\":0,\"oran\":[25,25,25,25],\"cz\":0.8},{\"v\":\"dene\",\"sol\":0,\"sag\":0,\"oran\":[25,25,25,25],\"cz\":0.8},{\"v\":\"profil46\",\"sol\":0,\"sag\":0,\"oran\":[25,25,25,25],\"cz\":0.8}]"
+  },
+  {
+   "ad": "N3 sayfa sonuna kaydırınca son öğe alt menünün üstünde kalır (menü içeriği örtmüyor)",
+   "ok": true,
+   "a": "[{\"v\":\"pek\",\"sonAlt\":609,\"menuUst\":735,\"ok\":true},{\"v\":\"home\",\"sonAlt\":671,\"menuUst\":739,\"ok\":true},{\"v\":\"profil46\",\"sonAlt\":679,\"menuUst\":735,\"ok\":true},{\"v\":\"profil46\",\"sonAlt\":679,\"menuUst\":737,\"ok\":true},{\"v\":\"psinif\",\"sonAlt\":629,\"menuUst\":735,\"ok\":true},{\"v\":\"ayar47\",\"sonAlt\":665,\"menuUst\":737,\"ok\":true}]"
+  },
+  {
+   "ad": "N4 Elmas tablet (820 px): sol dikey menü aynen (kenardan kenara kural yalnız telefonda)",
+   "ok": true,
+   "a": "{\"sol\":14,\"x\":[21,21,21,21]}"
+  },
+  {
+   "ad": "K1 korunanlar: favori ekleme (dk-ilerleme39.fav), Oyun Dünyası, Sureler ve Dualar, Koleksiyon; Altın Yolculuk/ödül kaydı aynı (gezinme yalnız keşif işaretleri ekleyebilir)",
+   "ok": true,
+   "a": "{\"fav\":{\"s\":[],\"k\":[\"TPC-5-1-01\"]},\"oyun\":{\"view\":\"poyun\",\"kart\":26},\"sd\":\"sd\",\"kol\":true}"
+  },
+  {
+   "ad": "K2 Öğretmen Modu açılıyor (öğretmen paneli değişmedi)",
+   "ok": true,
+   "a": "{\"view\":\"ogretmen\",\"og\":true,\"sek\":3}"
+  },
+  {
+   "ad": "G1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "G2 dış adrese veri isteği yok (sunucusuz; tek dış istek Google Fonts yazı tipi dosyası — önceki sürümlerde de vardı, kullanıcı verisi taşımaz)",
+   "ok": true,
+   "a": "{\"veri\":[],\"yazitipi\":35}"
+  }
+ ]
+}

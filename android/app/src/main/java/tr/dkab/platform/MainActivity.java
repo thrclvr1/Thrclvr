@@ -1,15 +1,19 @@
 package tr.dkab.platform;
 
+import android.Manifest;
 import android.accounts.AccountManager;
 import android.annotation.SuppressLint;
 import android.app.backup.BackupManager;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
@@ -74,6 +78,11 @@ public class MainActivity extends Activity {
     private static final int REQ_FILE_CHOOSER = 1;
     private static final int REQ_SAVE_FILE = 2;
     private static final int REQ_HESAP = 3;
+    private static final int REQ_BILDIRIM = 4;
+
+    /** V62.4: bildirime dokunularak açıldıysa sayfaya iletilecek hedef ('yolculuk'); sayfa 'bildirim-durum' ile alır. */
+    private String bekleyenHedef;
+    private JavaScriptReplyProxy izinYanit;
 
     /** Sayfadaki "JSON olarak yedekle" gibi blob indirmelerini Android'e iletir. */
     private static final String DOWNLOAD_HOOK =
@@ -116,6 +125,8 @@ public class MainActivity extends Activity {
         setContentView(root);
         applySystemBarInsets();
         geriKaydet();
+        bekleyenHedef = hedefOku(getIntent());
+        Hatirlatici.kanal(this);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -240,6 +251,7 @@ public class MainActivity extends Activity {
             if ("yedek-yaz".equals(tur)) { yedekYaz(o.optString("veri", "")); return; }
             if ("yedek-oku".equals(tur)) { yedekOku(yanit); return; }
             if ("zaman".equals(tur)) { zaman(yanit); return; }
+            if (tur.startsWith("bildirim-")) { bildirimKopru(tur, o, yanit); return; }
             if (!"kaydet".equals(tur)) return;
             String ad = o.optString("ad", "dosya");
             String veri = o.optString("veri", "");
@@ -419,6 +431,101 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    /* ---------- V62.4: günlük hatırlatma köprüsü ---------- */
+    private void bildirimKopru(String tur, JSONObject o, JavaScriptReplyProxy yanit) {
+        SharedPreferences s = Hatirlatici.p(this);
+        switch (tur) {
+            case "bildirim-durum":
+                break;
+            case "bildirim-ayar": {
+                int saat = Math.max(0, Math.min(23, o.optInt("saat", 19)));
+                int dakika = Math.max(0, Math.min(59, o.optInt("dakika", 0)));
+                s.edit().putBoolean("acik", o.optBoolean("acik", false)).putInt("saat", saat).putInt("dakika", dakika)
+                        .putBoolean("tamam", o.optBoolean("tamam", false)).putBoolean("yakin", o.optBoolean("yakin", false)).apply();
+                Hatirlatici.planla(this);
+                break;
+            }
+            case "bildirim-izin":
+                if (Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    izinYanit = yanit;
+                    s.edit().putBoolean("izinSoruldu", true).apply();
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_BILDIRIM);
+                    return; // yanıt onRequestPermissionsResult'ta
+                }
+                break;
+            case "bildirim-sistem":
+                bildirimAyarlariniAc();
+                return;
+            case "bildirim-sil":
+                Hatirlatici.iptal(this);
+                s.edit().clear().apply();
+                break;
+            default:
+                return;
+        }
+        bildirimDurum(yanit);
+    }
+
+    private void bildirimDurum(JavaScriptReplyProxy yanit) {
+        if (yanit == null) return;
+        SharedPreferences s = Hatirlatici.p(this);
+        boolean izin = Hatirlatici.izinVar(this);
+        try {
+            JSONObject o = new JSONObject();
+            o.put("tur", "bildirim-durum");
+            o.put("izin", izin);
+            o.put("sorulamaz", Build.VERSION.SDK_INT >= 33 && !izin && s.getBoolean("izinSoruldu", false)
+                    && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS));
+            o.put("acik", s.getBoolean("acik", false));
+            o.put("saat", s.getInt("saat", 19));
+            o.put("dakika", s.getInt("dakika", 0));
+            o.put("sdk", Build.VERSION.SDK_INT);
+            if (bekleyenHedef != null) { o.put("hedef", bekleyenHedef); bekleyenHedef = null; }
+            yanit.postMessage(o.toString());
+        } catch (Exception ignored) { }
+    }
+
+    private void bildirimAyarlariniAc() {
+        Intent i;
+        if (Build.VERSION.SDK_INT >= 26) {
+            i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+        } else {
+            i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+        }
+        try { startActivity(i); } catch (ActivityNotFoundException e) { toast("Bildirim ayarları açılamadı."); }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQ_BILDIRIM) return;
+        JavaScriptReplyProxy y = izinYanit;
+        izinYanit = null;
+        Hatirlatici.planla(this);
+        bildirimDurum(y);
+    }
+
+    /** Bildirimden gelindiyse hedef; son uygulamalar listesinden yeniden açılışta eski ek yok sayılır. */
+    private static String hedefOku(Intent i) {
+        if (i == null || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null;
+        String h = i.getStringExtra(Hatirlatici.HEDEF);
+        return "yolculuk".equals(h) ? h : null;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String h = hedefOku(intent);
+        if (h == null) return;
+        if (intent != null) intent.removeExtra(Hatirlatici.HEDEF);
+        setIntent(intent);
+        bekleyenHedef = h;
+        if (web == null) return;
+        web.evaluateJavascript("(function(){if(window.V62&&V62.Bildirim&&V62.Bildirim.ac){V62.Bildirim.ac('yolculuk');return true}return false})()",
+                (sonuc) -> { if ("true".equals(sonuc)) bekleyenHedef = null; });
+    }
+
     private void googleCikis() {
         if (credentialManager == null) credentialManager = CredentialManager.create(this);
         credentialManager.clearCredentialStateAsync(new ClearCredentialStateRequest(), new CancellationSignal(), anaIs,
@@ -516,6 +623,8 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        // V62.4: uygulama bugün açıldı → bugünün hatırlatması gönderilmez, gösterilmiş olan kalkar, yarın planlanır
+        try { Hatirlatici.girisYapildi(this); } catch (Exception ignored) { }
     }
 
     @Override

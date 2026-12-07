@@ -1,0 +1,49 @@
+/* ===== V62.4 ===== */
+/* --- 1. ana sayfa: iki kart (Pekiştir · Kendini Dene) --- */
+.ops623-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ops623-k{min-height:112px}
+/* Altın devam kartı: hedef halkası yok, metin tam genişlik */
+.ah56-hero.dv624{grid-template-columns:1fr!important}
+.ah56-hero.dv624 .ah56-ht{min-width:0}
+/* Tekrar Planı her yerden kalktı (Altın sınıf merkezi, koridor menüsü dahil) */
+[onclick*="k:'plan'"]{display:none!important}
+/* kart ekranı: “Bugün tekrar” süzgeci (Tekrar Planı'nın parçası) ve durum sayıları yok; süzgeç, karıştırma, çevirme aynen */
+.fx-ch[onclick*="'bugun')"]{display:none!important}
+.fx-chips[aria-label="Öğrenme durumu"] .fx-ch b{display:none}
+
+/* --- 2. alt menü: kenardan kenara dört eşit sekme, telefonda yazılar hep görünür --- */
+html body #bn50.bn50{left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;bottom:0!important;border-radius:20px 20px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))!important}
+@media (max-width:767px),(max-height:559px){
+ html body nav.bnav,html body nav.bnav.slim{left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;bottom:0!important;border-radius:20px 20px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;padding:5px max(6px,env(safe-area-inset-left,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))!important}
+ html body nav.bnav.slim button span{display:block!important}
+ html body nav.bnav.slim button{min-height:52px!important}
+}
+
+/* --- 3. Ayarlar: Verilerim listesi, bildirim --- */
+.v624-l{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:8px}
+.v624-l li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.25));background:color-mix(in srgb,var(--surface,#101a33) 70%,transparent)}
+.v624-l b{font-size:.92rem}
+.v624-l small{font-size:.8rem;line-height:1.4;color:var(--mut)}
+body[data-prem39] .v624-l li{border-color:var(--p-line);background:color-mix(in srgb,var(--p-card2) 55%,transparent)}
+body[data-prem39] .v624-l small{color:var(--p-mut)}
+.v-ov .v624-l li{padding:8px 10px}
+.b624-saat{min-height:44px;min-width:112px;padding:6px 10px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.3));background:transparent;color:inherit;font:600 1rem var(--sans,inherit)}
+.b624-saat:disabled{opacity:.5}
+body[data-prem39] .b624-saat{border-color:var(--p-line);color:var(--p-ink);color-scheme:dark}
+html[data-pt43=gunduz] body[data-prem39] .b624-saat,html[data-theme=light] body:not([data-prem39]) .b624-saat{color-scheme:light}
+.b624-uy{margin:10px 0;padding:10px 12px;border-radius:12px;font-size:.85rem;line-height:1.45;background:color-mix(in srgb,#E0A100 14%,transparent);border:1px solid color-mix(in srgb,#E0A100 40%,transparent)}
+.b624-l{margin:12px 0 0;padding-left:18px;font-size:.84rem;line-height:1.5;color:var(--mut)}
+body[data-prem39] .b624-l{color:var(--p-mut)}
+.b624-l li+li{margin-top:4px}
+
+/* --- 4. Altın Yolculuk kartı: bildirim daveti ve bildirimden gelince vurgu --- */
+.b624-dv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);font-size:.84rem;line-height:1.4}
+.b624-dv>span:first-child{flex:1 1 180px;min-width:0}
+.b624-dd{display:flex;gap:8px;flex-wrap:wrap}
+.b624-dd button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;font:600 .84rem var(--sans,inherit);cursor:pointer}
+.b624-dd .b624-ev{background:var(--pri,#3B63E0);border-color:transparent;color:#fff}
+body[data-prem39] .b624-dd .b624-ev{background:linear-gradient(180deg,#f4d892,#d4a756 60%,#b9893b);color:#1a1206}
+.ay61.vurgu624{animation:v624v 2.4s ease-out}
+@keyframes v624v{0%,40%{box-shadow:0 0 0 3px var(--pri,#E2B765),0 0 24px var(--pri,#E2B765)}100%{box-shadow:0 0 0 0 transparent}}
+body[data-prem39] .ay61.vurgu624{--pri:var(--p-gold,#E2B765)}
+@media (prefers-reduced-motion:reduce){.ay61.vurgu624{animation:none;outline:3px solid var(--pri,#E2B765);outline-offset:2px}}

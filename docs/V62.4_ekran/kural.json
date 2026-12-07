@@ -1,0 +1,56 @@
+{
+ "tarih": "2026-12-07T11:27:12.801Z",
+ "not": "Masaüstü Java (JVM) — Android cihaz/emülatör değil",
+ "sonuc": [
+  {
+   "ad": "K1 saat gelmediyse bugün, geçtiyse yarın aynı saat",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "K2 uygulama bugün açıldıysa ya da bugün bildirim gittiyse bir sonraki hatırlatma yarın",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "K3 kapalıyken, Altın Yolculuk tamamken ya da izin yokken hiç planlanmaz",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "K4 alarm geldiğinde: bugün açıldıysa, bugün gönderildiyse, kapalı/tamam/izinsizse gösterilmez",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "K5 14 gün benzetimi (her iki günde bir öğlen açılış): açılan günlerde bildirim yok, açılmayan her gün tam bir bildirim, üst üste birikme yok",
+   "ok": true,
+   "a": "[2026-12-08, 2026-12-10, 2026-12-12, 2026-12-14, 2026-12-16, 2026-12-18, 2026-12-20]"
+  },
+  {
+   "ad": "K6 19:00 bildirimi gittikten sonra 21:00’de açılış: o gün ikinci bildirim yok; sonraki günler (açılmadıkça) günde bir",
+   "ok": true,
+   "a": "[2026-12-07, 2026-12-08, 2026-12-09]"
+  },
+  {
+   "ad": "K7 tamam = true olunca bildirim durur; kapatınca planlanan iptal (plan = -1, hiç bildirim yok)",
+   "ok": true,
+   "a": "önce=2 sonra=2"
+  },
+  {
+   "ad": "K8 bildirim izni yokken hiçbir bildirim ve plan yok (hata da yok)",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "K9 saat geri alınınca aynı gün ikinci bildirim planlanmaz; tarih ileri alınınca yeni günün saatine planlanır",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "K10 kullanıcı saati 07:30: yıl sonunda 23:50'de planlanınca 1 Ocak 07:30",
+   "ok": true,
+   "a": ""
+  }
+ ]
+}
